@@ -318,3 +318,7 @@ m inside its walls, Sathorn Thani 2's 8 m; 44 m is Sathorn Thani 1's distance to
   Building; OpenStreetMap carries that name as addr:housename. To be corrected in the next sheet round; nothing built
   reads the note.
 - Tests: `npm test` 198 / 198.
+- Live (citymeter.pages.dev, Cloudflare run 49098891026: 144 / 144 live checks, family check live pass; Chrome,
+  2026-12-13 17:40): cache tag `20261213-r6` on every entry file; Sathorn Thani 1's panel links way 157054617 and
+  Sathorn Thani 2's links way 157054616, the อาคาร line reading “หมุดอยู่ในรูปอาคาร · OpenStreetMap”; neither links way
+  445154875.
