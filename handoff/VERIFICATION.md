@@ -278,3 +278,43 @@ Pacific Place separately: way 157851460, named One Pacific Place, No. 140 Sukhum
   2026-12-13 16:25): cache tag `20261213-r5`; One Pacific Place opens on its own building (OpenStreetMap, drawn 83 m
   from the CityMETER Building V4 height of the same building), the panel reads “จุดตัวแทนภายในรูปอาคาร OpenStreetMap
   ที่ชื่อตรงกัน” and นานา (สุขุมวิท) 120 ม.; Two Pacific Place opens on its own 125 m building.
+
+## 10. Release 0.6.14 (2026-12-13, Asia/Bangkok)
+
+A pass over the 14 buildings that §9 listed with two or three office rows, on the owner's 16:57, VERBATIM:
+“ลุยต่อในส่วนที่ทำได้ไปก่อน”. Only one group had evidence enough for the sheet: Sathorn Thani 1 and 2. Both rows linked
+way 445154875, the outline of No. 90 ถนนสาทรเหนือ (addr:housename อาคารสาธรธานี / Sathorn Thani Building, 20 levels, no
+name tag) that holds both points. Inside it OpenStreetMap maps two building parts with the rows' names: way 157054617
+(อาคารสาธรธานี 1 / Sathorn Thani 1 Building, 20 levels, height 68 m) holds Sathorn Thani 1's point and way 157054616
+(อาคารสาธรธานี 2 / Sathorn Thani 2 Building, 19 levels, height 68 m) holds Sathorn Thani 2's (Overpass, 13 Dec). §9 was
+wrong to place the named parts 26–44 m from the rows' points: each part holds its own row's point (Sathorn Thani 1's 12
+m inside its walls, Sathorn Thani 2's 8 m; 44 m is Sathorn Thani 1's distance to the other part).
+
+- Research master, 01_OFFICES (round 5, written by ChatGPT on Claude's instruction): building_id of OFF-27E6F05D17C8
+  `osm:way/445154875` → `osm:way/157054617` and of OFF-2EC4F549C0B7 → `osm:way/157054616`; no point, basis or join cell
+  changed. A dated line appended to review_note on 20 rows (the two above and the 18 rows of the groups below that need
+  research), each ending “ยังไม่ได้แก้จุด ส่งทีมวิจัยตรวจ” where the point stays.
+- Read-back (17:27; gviz CSV of the tab, the eight columns of §9): the 20 rows equal in building_id, review_note
+  (SHA-256 per row) and the other seven cells; the other 592 rows equal to the 0.6.13 input in the eight columns
+  (coordinates at five decimals).
+- Inputs: 01_OFFICES = 0.6.13's input with round 5 applied (SHA-256 a232293e…5d372361ef, 612 rows, kept out of the
+  repository); the other five tabs as in §7.
+- Build: the §7 command → `data/offices.json` SHA-256
+  `1a62a3c60da519d8ffb01d10b5de480993ef057e0fe98dde9e552f7be1c32d1e`.
+- Compared with 0.6.13 (link indices resolved): only the two rows' building links change; the link table gains ways
+  157054616 and 157054617 and drops 445154875, so other rows' link indices shift with the same links. Points, bases,
+  stations, occupancy, lease and snapshot figures unchanged. The page shows the link in the panel's อาคาร line.
+- Not changed, one building by design: Alma Link Building and UnionSPACE Chit Lom; Charn Issara Tower I and UnionSPACE
+  Silom; Central Park Offices and at work — Central Park (a coworking floor in its tower).
+- Not changed, with the research team (dated note in each row; ChatGPT gathers addresses and floors from the web, Office
+  r6 research, no sheet writes; Claude checks any proposal against OpenStreetMap before a sheet edit): Taisin Square
+  Buildings 1–3 (way 318728686); 140 Wireless and Kian Gwan House (145574808); Bangna Complex Office Tower and
+  Thodsaphol Land 4 (1486896096, unnamed); Finansa / Italthai Tower BO4 (in Italthai Tower, 208691132); Gaysorn Centre
+  (in Gaysorn Office Tower, 332660380); IT Profressional Tower and SV City Tower (223171027, named เอสวี ทาวเวอร์);
+  Manoonpol Buildings 1 and 2 (331966765, unnamed); Phanjaphum Buildings 1 and 2 (1220348108, named Panja Phum Building,
+  No. 127); Thaniya Plaza and its BTS Wing (43268017, named Thaniya Building, No. 52); Tonson Building (in Tonson Tower,
+  331967759).
+- Wording slip in the sheet: the round-5 note on both Sathorn Thani rows writes the outline as name=Sathorn Thani
+  Building; OpenStreetMap carries that name as addr:housename. To be corrected in the next sheet round; nothing built
+  reads the note.
+- Tests: `npm test` 198 / 198.
