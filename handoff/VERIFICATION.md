@@ -184,3 +184,50 @@ family's D35 round, release 0.6.10).
   189 offices with 20 floors or more, Empire Tower alone stood in a building under 400 m², and 58 stand in no building.
 - Tests: `npm test` 195 / 195.
 
+
+## 8. Release 0.6.12 (2026-12-13, Asia/Bangkok)
+
+Owner 2026-12-13 14:10, VERBATIM: “ทำให้ครบ” — answering whether the offices of 20 floors or more whose point stood in no
+OpenStreetMap building should be moved inside their buildings as Empire Tower was (58 at 0.6.11's scan; 59 by the Overpass
+check of the afternoon).
+
+- Research master, 01_OFFICES: 45 rows written in three rounds (26, 10, 9) by ChatGPT on Claude's instruction — latitude,
+  longitude, coordinate_basis, building_id, building_join_status, building_join_method and a dated line appended to
+  review_note — each only after the row's old point matched the instruction. Claude read the sheet back after each round
+  (Google's gviz CSV of the tab): all 45 rows equal in all seven cells and review_note; the other 567 rows equal in the
+  same columns; after round 3, 73 of the 78 columns of the whole tab equal the 12:08 export with the 45 rows applied (the
+  other five — business hours, electricity, water, `office_supply_reference`, `yolk_checked_at`, none read by the build —
+  differ only where gviz types a column; sampled cells are equal).
+- Evidence per point (`coordinate_basis`; the review_note line names the way, the tag and the source):
+  - the OpenStreetMap building's own name or `addr:housename` — 26 (23 in round 1, CP Tower 1 Silom by `alt_name`,
+    JLK Tower and RS Tower by `addr:housename:en`);
+  - an address number on the building matching the office's published address (Chartered Square 152, Kronos 46,
+    PUNN 1222, Vanit Place Aree 304, KingBridge 989), an alias (At Sathorn, “@Sathorn”), a named point or address node
+    inside (AIA East Gateway, SM Tower, Supalai Grand Tower, Muang Thai Phatra Complex tower A 252/20), a named area with
+    matching levels (Lake Rajada), or the name with its floors (The Rice, Amornpan 205 Tower (2)) — 13;
+  - name not yet confirmed (`…not_name_verified`): an unnamed OpenStreetMap building that is the footprint of a
+    CityMETER Building V4 tower whose height fits the floors (42 Tower 97 m, A Tower 93 m, TRR Tower 105 m) and Sathorn
+    Prime (18 levels against 20 floors, beside the hotel at No. 36 on the same road) — 4; a CityMETER Building V4 building
+    OpenStreetMap lacks (MEC Tower 67 m, Phairojkijja Tower 70 m), `building_join_status` `building_returned_api_context`,
+    `building_join_method` `citymeter_v4_tile_polygon_containment`, no `building_id` — 2.
+  Each new point is the interior point of its building (or of the tower part, where the building is mapped in parts),
+  rounded to six decimals, 5.9 m or more from the nearest wall and inside no other building (Overpass, 13 Dec).
+- Not moved (14): Ari Hills and Country Complex Tower A stand in a CityMETER Building V4 building already (D36 draws it);
+  Olympia Thai Tower, A.P. Nakarintr and Ratchayothin Hills stand in a CityMETER Building V4 building whose height does
+  not fit their floors; 66 Tower (OpenStreetMap maps only its construction site) and One Bangkok Tower 4 have no
+  building in either source yet; Dhipaya Insurance Building, Kasemkij Building, SKYY9 Centre, Ramkhamhaeng Hills, Suan Lum
+  Night Bazaar (OpenStreetMap: Whizdom Avenue Ratchada-Ladprao 71 m away, the market 182 m away) and SC Tower (“Shinawatra 1 Bldg.” 37 m away, two taller
+  CityMETER buildings 18–19 m away) have no building tied to them by evidence; All Seasons Place is an aggregate reference
+  row the demo leaves out.
+- Inputs: 01_OFFICES as exported on 2026-12-13 12:08 with the 45 rows applied (SHA-256 ef3d8ed2…c1a628f, 612 rows, kept out
+  of the repository); the other five tabs as in §7.
+- Build: the §7 command → `data/offices.json` SHA-256
+  `e6b12db6d5e8b8bba1901f68d834193a495ea6ed8cea383b2534b163d0b130ab`.
+- Compared with 0.6.11, the 45 rows change their latitude, longitude, coordinate basis and building status, 43 their
+  building link, 40 the distance to the nearest operating station and 14 to the nearest station under construction;
+  nothing else in a row. Snapshot: offices within 500 m of an operating station outside the four focus districts 93 → 92
+  of 175; in Bangkok the median asking rent within 500 m ฿742.5 (166 rents) → ฿750 (165), farther ฿500 (80 → 81 rents).
+- Code: D36 (`js/massing.js` `shapeCmTile` `venues`; `js/app.js` passes every office point): the CityMETER Building V4
+  building that holds an office's point is drawn even when an OpenStreetMap building stands within 20 m, unless an
+  OpenStreetMap building holds the point. `scripts/build-data.py#COORD` names the new bases; `js/lang-en.js` their English.
+- Tests: `npm test` 198 / 198 (`tests/massing-d36.test.js` new).

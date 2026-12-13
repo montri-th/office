@@ -118,6 +118,8 @@ const nav = createNavigator(createCodec({
 const values = () => Object.fromEntries(FIELDS.map(k => [k, $(k).value]));
 const unit = () => unitWords(state.metric);
 const rowById = id => state.rowById.get(id) || null;
+/** Every office point [lon, lat]: the massing keeps the CityMETER building that holds one where no OSM building does (D36). */
+const venuePoints = () => (state.venuePoints ??= (state.data?.rows || []).filter(hasPoint).map(r => [r.longitude, r.latitude]));
 const areaById = id => state.index.byId.get(id) || null;
 const stationById = id => (id && state.stationById.get(id)) || null;
 const provinceRecord = code => state.index.provinceById.get(code) || null;
@@ -1358,7 +1360,7 @@ function updateSpatialLayers() {
     // Which office region this request reads (widenOfficeReach acts only on a result of the office's own region).
     const r = state.panel.mode === 'office' ? rowById(state.panel.id) : null;
     state.massingFor = hasPoint(r) ? `office:${r.id}:${officeReach(r.id)}` : '';
-    state.massing?.update({regions, hosts: [], anchors, zones, enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
+    state.massing?.update({regions, hosts: [], anchors, zones, venues: venuePoints(), enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
   }
   applyJoin();
   state.pins?.layout();

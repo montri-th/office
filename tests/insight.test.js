@@ -20,7 +20,7 @@ test('first Aha (snapshot fixture, count): the เขต with the most offices i
   // Rail (CityMETER · Transit): within 500 m of an operating station, rows with a point only; both bases stated.
   assert.equal(RAIL_M, 500);
   assert.deepEqual([a.rail.focus.within, a.rail.focus.base, a.rail.focus.noPoint], [136, 191, 11]);
-  assert.deepEqual([a.rail.rest.within, a.rail.rest.base, a.rail.rest.noPoint], [93, 175, 36]);
+  assert.deepEqual([a.rail.rest.within, a.rail.rest.base, a.rail.rest.noPoint], [92, 175, 36]);
   assert.equal(a.rail.focus.base + a.rail.focus.noPoint, a.value, 'offices with and without a point add up to the focus');
   assert.deepEqual([a.outside.id, a.outside.name, a.outside.province, a.outside.value], ['5001', 'เมืองเชียงใหม่', 'CMI', 15]);
   assert.deepEqual(filterAreaRows(data.rows, new Set(a.areaIds)).length, a.count);
@@ -34,7 +34,7 @@ test('rent Aha (snapshot fixture): the districts of the leading province with th
   assert.deepEqual(r.areas.map(x => [x.id, x.name, x.value, x.rentN]), [['1007', 'ปทุมวัน', 982.5, 26], ['1033', 'คลองเตย', 712.5, 24], ['1039', 'วัฒนา', 665, 29]]);
   assert.ok(r.areas.every(x => x.rentN >= RENT_MIN_N), 'a median from at least RENT_MIN_N rents');
   assert.deepEqual([r.homeStats.n, r.homeStats.median, r.national.n, r.national.median], [250, 610, 256, 600]);
-  assert.deepEqual([r.rail.near.n, r.rail.near.median, r.rail.far.n, r.rail.far.median], [166, 742.5, 80, 500]);
+  assert.deepEqual([r.rail.near.n, r.rail.near.median, r.rail.far.n, r.rail.far.median], [165, 750, 81, 500]);
   assert.deepEqual([r.outside.name, r.outside.value, r.outside.rentN], ['บางพลี', 550, 5]);
   assert.deepEqual([r.measuredAreas, r.quotedAreas], [14, 22]);
 });

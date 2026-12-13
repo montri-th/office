@@ -2,7 +2,8 @@
 
 How `data/offices.json` is built, what one row and one figure mean, and what the demo never claims. Every number below is
 a snapshot of the data of release 0.5.5 (built 2026-11-21 from the research master tabs exported that day; rebuilt for
-0.6.11 on 2026-12-13 with Empire Tower's point moved into its building, `handoff/VERIFICATION.md` §7; the sheet's own
+0.6.11 on 2026-12-13 with Empire Tower's point moved into its building, `handoff/VERIFICATION.md` §7, and for 0.6.12 the
+same day with 45 more tall offices' points moved into their buildings, §8; the sheet's own
 checks run 2026-10-24 to 2026-11-20, where 2026-11-20 is the leasable-area check of section 2); the page computes
 everything from the data at run time, so these are fixtures, not constants.
 
@@ -107,6 +108,17 @@ point with the sheet's amendments, a point the source publishes, a map target of
 inside the named OpenStreetMap building, a place the owner or user refers to, an organisation's published map point, a
 point the official page states). None is a survey. 181 rows have no point and are drawn nowhere; they stay in every total.
 
+Release 0.6.12 (owner 2026-12-13 14:10, VERBATIM: “ทำให้ครบ”, of the offices of 20 floors or more whose point stood in no
+OpenStreetMap building) moved 45 such points into their buildings in the sheet, each with the evidence it was placed on
+in `coordinate_basis` and a dated `review_note`: the OpenStreetMap building's own name or `addr:housename` (26), an
+address number, a named point or an alias inside it (13), a building whose height in CityMETER Building V4 or levels in
+OpenStreetMap fit the floors, name not yet confirmed (4 in OpenStreetMap, 2 that only CityMETER Building V4 has). The
+page names the basis of each (`coordRole`); the last two kinds say “ยังไม่ยืนยันชื่อ”. Fourteen of the 59 were not
+moved: five already stand in a CityMETER Building V4 building, which the map now draws (D36) — for three of them the
+building's height does not fit the floors, so it is not confirmed as theirs; two have no building in OpenStreetMap or
+CityMETER Building V4 yet; for six no building could be tied to the office with evidence; one row is an aggregate
+reference the demo leaves out (`handoff/VERIFICATION.md` §8 lists each).
+
 ## 5. Context (straight lines, build time)
 
 - Rail (CityMETER · Transit): the nearest operating station within 2 km of the office's point, and the nearest station
@@ -114,6 +126,11 @@ point the official page states). None is a survey. 181 rows have no point and ar
 - Building join (`01_OFFICES.building_join_status`, the sheet's join of 2 Nov 2026): the point inside an OpenStreetMap
   building (with the way's link), a CityMETER building context, a named host without an outline yet, a conflict, none,
   or not checked — shown as the office's building status, never re-joined from it.
+- The map's building (D36, release 0.6.12): where no OpenStreetMap building holds an office's point but a CityMETER
+  Building V4 building does, that building is drawn even when an OpenStreetMap building stands within 20 m (D35 leaves
+  such a building out elsewhere), so the office opens on its own building, not on the nearest one. Inside the four
+  Bangkok districts drawn from OpenStreetMap alone (บางรัก, ป้อมปราบศัตรูพ่าย, สัมพันธวงศ์, ยานนาวา) the map does not read
+  CityMETER Building V4, so there an office in a building OpenStreetMap lacks still opens on the nearest one.
 - Organisations: `19_ORGANIZATION_ROLES` → `18_ORGANIZATIONS` by id. Left out as organisations of the office:
   `commercial_leasing_agent_listing` (CBRE 15, Cushman & Wakefield 1), `unverified_brand_affiliation` (6) and
   `co_marketing_association` (1). The sheet keeps two names for some companies as separate organisations (for example

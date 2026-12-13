@@ -90,6 +90,10 @@ COORD = [  # coordinate_basis (regular expression, first match) → what the poi
     (r'^source_published_office_location_target', 'จุดตามที่แหล่งเผยแพร่'),
     (r'^cross_source_named_office_map_target', 'จุดบนแผนที่ของแหล่งที่ระบุชื่อสำนักงาน (ตรวจข้ามแหล่ง)'),
     (r'^representative_point_inside_exact_named_original_OSM_building_polygon', 'จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ชื่อตรงกัน'),
+    # 2026-12-13 (owner 14:10 “ทำให้ครบ”): the tall offices moved into their buildings, by the evidence that placed them.
+    (r'^representative_point_inside_(named_)?original_OSM_building_polygon_.*not_name_verified', 'จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ความสูงสอดคล้องกับจำนวนชั้น (ยังไม่ยืนยันชื่อ)'),
+    (r'^representative_point_inside_(named_)?original_OSM_building_polygon', 'จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ยืนยันด้วยชื่อ ที่อยู่ หรือจุดชื่อในอาคาร'),
+    (r'^representative_point_inside_CityMETER_V4_footprint', 'จุดตัวแทนภายในรูปอาคาร CityMETER Building V4 ที่ความสูงสอดคล้องกับจำนวนชั้น (ยังไม่ยืนยันชื่อ)'),
     (r'^primary_owner(_or_tenant)?_linked_named_feature', 'จุดของสถานที่ที่เจ้าของหรือผู้ใช้อ้างถึง'),
     (r'Google|google', 'จุดแผนที่ที่องค์กรหรือผู้ดำเนินการเผยแพร่'),
     (r'explicit_lat_lng|business_location_WGS84|map_positions', 'พิกัดที่หน้าทางการระบุ'),

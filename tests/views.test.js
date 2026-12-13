@@ -57,7 +57,7 @@ test('first screen (count): the Aha with numerator and denominator, the rail com
   const o = text(views().overview);
   assert.ok(o.includes('47% ของสำนักงานในกรุงเทพมหานคร อยู่ใน 4 เขตนี้'), o.slice(0, 300));
   assert.ok(o.includes('บางรัก · ห้วยขวาง · วัฒนา · ปทุมวัน') && o.includes('202 จาก 429 แห่ง'), 'the share of the province\'s offices');
-  assert.ok(o.includes('ใกล้รถไฟฟ้า ≤ 500 ม. 4 เขตนี้ 71% 136 จาก 191 แห่ง') && o.includes('เขตอื่น 53% 93 จาก 175 แห่ง'), 'both bases in the accessible text');
+  assert.ok(o.includes('ใกล้รถไฟฟ้า ≤ 500 ม. 4 เขตนี้ 71% 136 จาก 191 แห่ง') && o.includes('เขตอื่น 53% 92 จาก 175 แห่ง'), 'both bases in the accessible text');
   assert.ok(o.includes('อันดับ 1นอกกรุงเทพมหานคร: อำเภอเมืองเชียงใหม่ เชียงใหม่ 15 แห่ง') || o.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอเมืองเชียงใหม่ เชียงใหม่ 15 แห่ง'));
   assert.ok(o.includes('สถานีที่มีสำนักงานรอบ ๆ มากที่สุด'));
   assert.ok(o.includes('ระบุองค์กร 331 จาก 608 แห่ง'));
@@ -70,7 +70,7 @@ test('first screen (rent): the districts with the highest median asking rent, ea
   assert.ok(o.includes('เขตที่ค่าเช่ากลางสูงสุดในกรุงเทพมหานคร'), o.slice(0, 300));
   assert.ok(o.includes('ปทุมวัน ฿983 26 ราคา') && o.includes('คลองเตย ฿713 24 ราคา') && o.includes('วัฒนา ฿665 29 ราคา'));
   assert.ok(o.includes('ทั้งกรุงเทพมหานคร ฿610 · 250 ราคา'));
-  assert.ok(o.includes('≤ 500 ม. · 166 ราคา') && o.includes('ไกลกว่า · 80 ราคา') && o.includes('฿743') && o.includes('฿500'));
+  assert.ok(o.includes('≤ 500 ม. · 165 ราคา') && o.includes('ไกลกว่า · 81 ราคา') && o.includes('฿750') && o.includes('฿500'));
   assert.ok(o.includes('ค่าเช่าสูงสุดนอกกรุงเทพมหานคร: อำเภอบางพลี สมุทรปราการ ฿550 · 5 ราคา'));
   assert.ok(o.includes(`≥ ${RENT_MIN_N} ราคา`), 'the ranking states the rule of a median');
 });
