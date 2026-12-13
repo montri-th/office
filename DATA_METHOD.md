@@ -173,6 +173,13 @@ those groups keep their points, with the research findings in review_note (`hand
 - Charts: districts by the measure; district × category matrix of offices; organisations by offices.
 - The rent comparison set (`compsetOf`): offices with a rent within 1 km, nearest first, every row of the dataset.
 
+## 6a. Offices by year built (0.7.0, time-series plan TS-22)
+
+- **What it counts:** offices of this dataset by the year built their record carries (`row.year`, CityMETER production's own field, shown on the office as “ปีที่สร้าง”): 252 of the 608 offices have one (1962–2025 CE, 2505–2568 BE); a value of −1 or none is no year. It is a history put together from today's records (series kind S2, RECONSTRUCTED): an office that was pulled down is no longer a record and is not in it, and an office without a year is in neither chart — so it is not the stock of offices of any past year, and a year with more offices built does not say that office supply grew.
+- **On screen:** with the office count and no narrowing filter, the overview (the country, or the province of the filter) and a district end with “ปีที่สร้าง”: the coverage of the place (“รู้ปีที่สร้าง N จาก M แห่ง”, with a meter; numerator and denominator), the label “ประกอบจากปีที่สร้างของสำนักงานที่อยู่ในระเบียนวันนี้ (RECONSTRUCTED)”, the bars by year (from the place's first known year to the dataset's last; a year without one is a measured 0 among the offices with a year) with the count by Buddhist-era decade under them, and the same offices added up year by year. No direction word (`direction.rule` none), no range chips (the history is read whole). The source joins the view's one provenance line (“ปีที่สร้างตามระเบียน ตรวจ <date>”).
+- **Built where:** in the browser from the rows the page already holds (`js/trend-view.js#builtDocs`, the shared trend file shape `citymeter-trend/1`); no new file and no production call. The rent measure shows none: the measure is a contract.
+- **Never:** call the bars a supply, pipeline, completions or a growth; call an office record a building; add years that are not in the records; show a year without an office as no data (it is a measured 0 among the offices with a year) or an office without a year as 0.
+
 ## 7. Colour and categorical rules
 
 LDS 0.9.7 (v0.9.7-owner.1, color-srgb-10, base SHA-256 d3085cbc…96): `count` and `price` 41-sample LUTs copied exactly

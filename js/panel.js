@@ -149,12 +149,23 @@ const MASS_TH = Object.freeze({
  * `data-prov`, its word for screen readers), then the method link. Rent listings, rail and terrain sources join the
  * source part when the view shows them.
  */
-export function provenance(ctx = {}, boundary = '', {rail = false, rent = false, terrain = false} = {}) {
+/**
+ * Offices by year built (TS-22): the readings js/trend-view.js composed for this place, under one heading. Nothing when
+ * the place has no office with a year, on the rent measure or with a narrowing filter.
+ */
+export const trendSection = ctx => (ctx?.trend?.html
+  ? `<section class="panel-section trend-section"><div class="section-heading">${heading('construction', 'ปีที่สร้าง')}<span class="hint">แห่ง</span></div>${ctx.trend.html}</section>`
+  : '');
+const trendOf = ctx => (ctx?.trend?.html ? ctx.trend.source : '');
+
+export function provenance(ctx = {}, boundary = '', {rail = false, rent = false, terrain = false, trend = ''} = {}) {
   const meta = ctx.meta || {};
   const sources = ['CityMETER Office', 'หน้าทางการ', 'พอร์ตเจ้าของอาคาร',
     rent ? `ราคาประกาศ ${monthSpan(meta.rentMonths || [])}`.trim() : '',
     rail ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
-    terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : ''].filter(Boolean);
+    terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : '',
+    // Offices by year built (TS-22): the records' own year built.
+    trend].filter(Boolean);
   return `<p class="hint panel-foot provenance"><span class="prov-part" data-prov="dataset">${pic('dataset')}<span class="sr-only">ชุดข้อมูล </span>CityMETER Office</span> <span class="prov-part" data-prov="source"><span class="sr-only">แหล่ง</span>จาก ${esc(sources.join(' · '))}</span><span class="prov-part" data-prov="date">${pic('date')}<span class="sr-only">ตรวจ </span>${esc(thaiDate(meta.checkedOn || ''))}</span><span class="prov-part" data-prov="boundary">${pic('area')}<span class="sr-only">ขอบเขต </span>${esc(boundary)}</span><span class="prov-part prov-method"><a href="${METHOD_URL}" target="_blank" rel="noopener">วิธีนับ</a></span></p>`;
 }
 
@@ -416,7 +427,7 @@ export function renderOverview({insight, summary, overview, focusMode = 'auto', 
   const orgs = overview.orgs.length && !orgCard ? `<section class="panel-section"><div class="section-heading">${heading('chain', 'องค์กรที่มีสำนักงานมากที่สุด')}<span class="hint"><button type="button" class="link-button" data-action="open-charts" data-value="orgs">ดูทุกองค์กร</button></span></div>${orgChips(overview.orgs)}
     <p class="fact-line">${pic('chain', 'fact-icon')}ระบุองค์กร ${nw(`<strong class="data-number">${num(overview.withOrg)}</strong> จาก ${num(overview.count)} แห่ง`)}</p></section>` : '';
   const rail = stationRanking(stations);
-  return `${orgCard}${aha}${metrics}${provinceList}${ranking}${rail}${mix}${sizes}${orgs}${evidence}${orgCard ? '' : actionBar({kind: 'overview', province: province ? provinceName(province) : ''})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within || insight.rail?.near?.n), rent: rent || summary.rentN > 0})}`;
+  return `${orgCard}${aha}${metrics}${provinceList}${ranking}${rail}${mix}${sizes}${orgs}${evidence}${trendSection(ctx)}${orgCard ? '' : actionBar({kind: 'overview', province: province ? provinceName(province) : ''})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within || insight.rail?.near?.n), rent: rent || summary.rentN > 0, trend: trendOf(ctx)})}`;
 }
 
 /* ---------- Empty selections (EVID-05) ---------- */
@@ -464,7 +475,7 @@ export function renderArea(p, classOf, ctx = {}) {
     </section>
 `;
   const boundary = `${place} ${prov}`;
-  if (!p.count) return `${head}${provenance(ctx, boundary)}`;
+  if (!p.count) return `${head}${trendSection(ctx)}${provenance(ctx, boundary, {trend: trendOf(ctx)})}`;
   const rents = p.rentRows.length ? `<section class="panel-section"><div class="section-heading">${heading('price', 'ค่าเช่าที่ประกาศ')}<span class="hint">/ตร.ม./เดือน</span></div>${rentList(p.rentRows)}
     ${p.provinceRent.n >= RENT_MIN_N ? `<p class="fact-line" title="ค่ากลางของค่าเช่าเริ่มต้นที่ประกาศทุกรายการใน${esc(prov)}">${pic('price', 'fact-icon')}ทั้ง${esc(prov)} ${nw(`<strong class="data-number">${baht(Math.round(p.provinceRent.median))}</strong>`)} · ${nw(`${num(p.provinceRent.n)} ราคา`)}</p>` : ''}</section>` : '';
   const orgs = p.orgs.length ? `<section class="panel-section"><div class="section-heading">${heading('chain', 'องค์กร')}<span class="hint">ระบุองค์กร ${num(p.withOrg)} แห่ง</span></div>${orgChips(p.orgs)}</section>` : '';
@@ -475,7 +486,8 @@ export function renderArea(p, classOf, ctx = {}) {
     ${orgs}
     <section class="panel-section"><div class="section-heading">${heading('building', 'สำนักงาน')}<span class="hint">เรียงตามความสูง</span></div>${officeList(p.rows.slice(0, listLimit))}
       ${p.count > listLimit ? moreButton(p.count) : ''}</section>
-    ${provenance(ctx, boundary, {rail: Boolean(p.rail?.base), rent: Boolean(p.rentRows.length)})}`;
+    ${trendSection(ctx)}
+    ${provenance(ctx, boundary, {rail: Boolean(p.rail?.base), rent: Boolean(p.rentRows.length), trend: trendOf(ctx)})}`;
 }
 
 /* ---------- Station (CityMETER · Transit) ---------- */
