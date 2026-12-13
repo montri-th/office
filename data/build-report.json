@@ -5,7 +5,7 @@
   "readOn": "2026-12-13",
   "inputs": {
    "01_OFFICES": {
-    "sha256": "ef3d8ed25aa67421bc1fadfc19ef1bac6d093100d95c41207e3c0ad77c1a628f",
+    "sha256": "b6ceb2466d13fc9044587ca04879b83d8864839a7c8a7119e6e5db0fa20e2e71",
     "rows": 612
    },
    "15_PROJECTS": {
@@ -77,8 +77,8 @@
   "namePointDisagree": 0,
   "namePointDisagreeSample": [],
   "coordinateBases": {
-   "จุดจาก CityMETER production (รวมการแก้ไขในชีต)": 287,
-   "จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ชื่อตรงกัน": 36,
+   "จุดจาก CityMETER production (รวมการแก้ไขในชีต)": 286,
+   "จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ชื่อตรงกัน": 37,
    "จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ความสูงสอดคล้องกับจำนวนชั้น (ยังไม่ยืนยันชื่อ)": 4,
    "จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ยืนยันด้วยชื่อ ที่อยู่ หรือจุดชื่อในอาคาร": 13,
    "จุดตัวแทนภายในรูปอาคาร CityMETER Building V4 ที่ความสูงสอดคล้องกับจำนวนชั้น (ยังไม่ยืนยันชื่อ)": 2,
@@ -97,8 +97,8 @@
  "files": [
   {
    "path": "data/offices.json",
-   "bytes": 265582,
-   "sha256": "e6b12db6d5e8b8bba1901f68d834193a495ea6ed8cea383b2534b163d0b130ab"
+   "bytes": 265629,
+   "sha256": "e87155bba1bb00c22e13e9fbd5337a7a3c3898e9ddd7f654df2a8ffd37200e05"
   }
  ]
 }

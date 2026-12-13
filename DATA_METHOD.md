@@ -3,7 +3,7 @@
 How `data/offices.json` is built, what one row and one figure mean, and what the demo never claims. Every number below is
 a snapshot of the data of release 0.5.5 (built 2026-11-21 from the research master tabs exported that day; rebuilt for
 0.6.11 on 2026-12-13 with Empire Tower's point moved into its building, `handoff/VERIFICATION.md` §7, and for 0.6.12 the
-same day with 45 more tall offices' points moved into their buildings, §8; the sheet's own
+same day with 45 more tall offices' points moved into their buildings, §8, and for 0.6.13 with One Pacific Place's, §9; the sheet's own
 checks run 2026-10-24 to 2026-11-20, where 2026-11-20 is the leasable-area check of section 2); the page computes
 everything from the data at run time, so these are fixtures, not constants.
 
@@ -118,6 +118,14 @@ moved: five already stand in a CityMETER Building V4 building, which the map now
 building's height does not fit the floors, so it is not confirmed as theirs; two have no building in OpenStreetMap or
 CityMETER Building V4 yet; for six no building could be tied to the office with evidence; one row is an aggregate
 reference the demo leaves out (`handoff/VERIFICATION.md` §8 lists each).
+
+Release 0.6.13 (2026-12-13) moved One Pacific Place (OFF-79D100DFEBBE) out of the building OpenStreetMap names Two
+Pacific Place (way 1311693664, No. 142), where its CityMETER production point stood — the building 0.6.12 gave Two
+Pacific Place — into its own: way 157851460, named One Pacific Place, No. 140 Sukhumvit Road (the number the row's own
+supply note gives), 22 levels; basis `representative_point_inside_exact_named_original_OSM_building_polygon`, as Empire
+Tower (`handoff/VERIFICATION.md` §9). Fourteen other buildings still hold two or three office rows each; some are one
+building by design (a coworking floor in its tower, one outline for a complex), the others are left to the research
+team (§9 lists them).
 
 ## 5. Context (straight lines, build time)
 

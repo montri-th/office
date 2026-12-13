@@ -231,3 +231,43 @@ check of the afternoon).
   building that holds an office's point is drawn even when an OpenStreetMap building stands within 20 m, unless an
   OpenStreetMap building holds the point. `scripts/build-data.py#COORD` names the new bases; `js/lang-en.js` their English.
 - Tests: `npm test` 198 / 198 (`tests/massing-d36.test.js` new).
+
+## 9. Release 0.6.13 (2026-12-13, Asia/Bangkok)
+
+Found while rebuilding CityMETER · Company on 0.6.12's points: Two Pacific Place now stood in its own building (way
+1311693664, named Two Pacific Place, No. 142 Sukhumvit Road, 33 levels), and One Pacific Place's CityMETER production point
+(13.7407664, 100.5543955) stood in the same building, so Company drew both offices as one place. OpenStreetMap maps One
+Pacific Place separately: way 157851460, named One Pacific Place, No. 140 Sukhumvit Road (the row's own supply note reads
+“140 One Pacific”), 22 levels against 20 floors in the sheet, 48 m from the old point. The fix follows Empire Tower's
+(owner 2026-12-13 10:56, VERBATIM: “…สองข้อด้านบนให้ปรับตามที่พี่แนะนำ”) and the owner's 14:10, VERBATIM: “ทำให้ครบ”.
+
+- Research master, 01_OFFICES, row OFF-79D100DFEBBE: ChatGPT checked the old point and building, wrote latitude
+  13.740353, longitude 100.554284, coordinate_basis `representative_point_inside_exact_named_original_OSM_building_polygon`,
+  building_id `osm:way/157851460`, building_join_status `source_point_containment`, building_join_method
+  `original_osm_polygon_containment`, and appended a dated line to review_note (round 4, on Claude's instruction). The new
+  point is the interior point of way 157851460, 21.7 m from the nearest wall and inside no other building (Overpass,
+  13 Dec).
+- Read-back (Google's gviz CSV of the tab, the eight columns office_id, latitude, longitude, coordinate_basis,
+  building_id, building_join_status, building_join_method, review_note): the row equal in all seven cells and review_note
+  (SHA-256 prefix dff2d3b0171541d9, 617 characters); the other 611 rows equal to the 0.6.12 input in the same columns
+  (coordinates compared at five decimals, as gviz rounds).
+- Inputs: 01_OFFICES = 0.6.12's input with this row applied (SHA-256 b6ceb246…db0fa20e2e71, 612 rows, kept out of the
+  repository); the other five tabs as in §7.
+- Build: the §7 command → `data/offices.json` SHA-256
+  `e87155bba1bb00c22e13e9fbd5337a7a3c3898e9ddd7f654df2a8ffd37200e05`.
+- Compared with 0.6.12, only One Pacific Place changes: point, coordinate basis, building link (way 157851460) and the
+  distance to BTS Nana (113 → 123 m); the link table gains way 157851460, so other rows' link indices shift by one with
+  the same links. Snapshot figures unchanged. Coordinate bases: CityMETER production 287 → 286, inside the OpenStreetMap
+  building of the same name 36 → 37.
+- Still two or three office rows on one OpenStreetMap building (14 buildings, from the 0.6.13 input; not changed):
+  Taisin Square Buildings 1–3 (way 318728686, one outline named Taisin Square); 140 Wireless and Kian Gwan House
+  (145574808, named Kian Gwan House, No. 140/1; Kian Gwan House III is mapped 56 m away); Alma Link Building and
+  UnionSPACE Chit Lom (538798647) and Charn Issara Tower I and UnionSPACE Silom (200980889) — coworking floors in their
+  towers; Central Park Offices and at work — Central Park (1423494591), the same; Bangna Complex Office Tower and
+  Thodsaphol Land 4 (1486896096, unnamed); Finansa / Italthai Tower BO4 and Italthai Tower (208691132, named Italthai
+  Tower); Gaysorn Centre and Gaysorn Tower (332660380); IT Profressional Tower and SV City Tower (223171027, named เอสวี
+  ทาวเวอร์; “SV City” is mapped 135 m away); Manoonpol Buildings 1 and 2 (331966765, unnamed); Phanjaphum Buildings 1
+  and 2 (1220348108, named Panja Phum Building, No. 127); Sathorn Thani 1 and 2 (445154875, named Sathorn Thani
+  Building, No. 90; two smaller ways named อาคารสาธรธานี 1 and 2 are mapped 26–44 m from the rows' points); Thaniya Plaza and its BTS Wing (43268017); Tonson
+  Building and Tonson Tower (331967759). Each needs its own evidence; left to the research team.
+- Tests: `npm test` 198 / 198.
