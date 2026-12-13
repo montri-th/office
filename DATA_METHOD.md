@@ -1,7 +1,8 @@
 # CityMETER · Office — data and method
 
 How `data/offices.json` is built, what one row and one figure mean, and what the demo never claims. Every number below is
-a snapshot of the data of release 0.5.5 (built 2026-11-21 from the research master tabs exported that day; the sheet's own
+a snapshot of the data of release 0.5.5 (built 2026-11-21 from the research master tabs exported that day; rebuilt for
+0.6.11 on 2026-12-13 with Empire Tower's point moved into its building, `handoff/VERIFICATION.md` §7; the sheet's own
 checks run 2026-10-24 to 2026-11-20, where 2026-11-20 is the leasable-area check of section 2); the page computes
 everything from the data at run time, so these are fixtures, not constants.
 
