@@ -72,7 +72,9 @@ import {rampLegendHTML} from './scales.js';
 import {cueMarkup} from './cues.js';
 import {installOfficeLabels} from './labels.js';
 import {installTerrain, TERRAIN} from './shell/terrain.js';
-import {createCodec, createNavigator} from './shell/url.js';
+import {createCodec, createNavigator, parseTime} from './shell/url.js';
+import {LANG} from './shell/i18n.js';
+import {builtDocs, trendAt, trendBlocks, trendSource} from './trend-view.js';
 import {pageTitle} from './shell/title.js';
 
 const $ = id => document.getElementById(id);
@@ -101,6 +103,9 @@ const state = {
   blueBuildings: false, lastPreset: '',
   // Building camera: the x-ray solid, what was framed last ({id, key, refits}) and whether the user moved the map since.
   xray: null, framed: null, userCamera: false,
+  // Offices by year built (TS-22): the two readings, put together once from every row; `t`, the period the address
+  // names (Christian era).
+  built: null, t: '',
 };
 
 /* ---------- address (citymeter-shell, js/shell/url.js) ---------- */
@@ -149,6 +154,7 @@ function saveURL() {
   const f = values(), p = new URLSearchParams();
   for (const [k, v] of Object.entries(f)) if (v) p.set(k, v);
   if (state.metric !== 'count') p.set('metric', state.metric);
+  if (state.t) p.set('t', state.t);
   if (state.selectedArea) p.set('area', state.selectedArea);
   if (state.focusAreaIds.length) p.set('areas', state.focusAreaIds.join(','));
   else if (!state.autoFocus) p.set('areas', 'all');
@@ -343,6 +349,29 @@ function panelCtx() {
   return {meta: state.data.meta || {}, unit: unit(), index: state.index, filtered: NARROWING.some(k => f[k]), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : ''};
 }
 
+/* ---------- offices by year built (TS-22) ---------- */
+/** The name a reading's area reads under: ประเทศไทย, the province, เขต/อำเภอ and the district (English where it exists). */
+function trendName(at, lang = LANG) {
+  if (at === 'TH') return lang === 'en' ? 'Thailand' : 'ประเทศไทย';
+  const [code, , district] = at.split('/');
+  if (!district) { const p = provinceByCode(code); return (lang === 'en' ? p?.en : p?.th) || code; }
+  const a = areaById(district);
+  if (!a) return at;
+  return lang === 'en' && a.nameEn ? a.nameEn : `${areaWord(a.province)}${a.name}`;
+}
+/**
+ * The readings for the overview (the country, or the province of the filter) or a district, with the source for the
+ * provenance line: the office count only and without a narrowing filter, because the history counts every office of
+ * the dataset (the measure is a contract).
+ */
+function trendCtx(ctx, area) {
+  if (state.metric !== 'count' || ctx.filtered) return null;
+  state.built ||= builtDocs(state.data.rows, {checkedOn: state.data.meta?.checkedOn || ''});
+  const at = trendAt({province: area ? '' : values().province, area});
+  const html = trendBlocks(state.built, at, {t: state.t, nameOf: trendName, lang: LANG});
+  return html ? {html, source: trendSource(state.built.bars, LANG)} : null;
+}
+
 /** Rows for the province frames: current filters WITHOUT the province filter, so every frame keeps its own count. */
 function provinceScopeRows() {
   const f = {...values(), province: ''}, key = JSON.stringify(f);
@@ -372,6 +401,7 @@ function renderPanel(summary = summarize(state.rows)) {
   const {mode, id} = state.panel;
   renderCrumbs();
   const groups = state.data.groups, ctx = panelCtx(), metric = state.metric;
+  if (mode === 'area' || mode === 'overview') ctx.trend = trendCtx(ctx, mode === 'area' ? areaById(id) : null);
   let html = '';
   if (mode === 'area') html = renderArea(buildAreaProfile(state.scopeRows, id, state.index, groups, {metric, evidence: state.data.evidence}), countClassOf, ctx);
   else if (mode === 'station') html = renderStation(state.stationProfile, ctx);
@@ -1895,6 +1925,7 @@ function restoreFromURL() {
   for (const f of FIELDS) if (p.has(f)) { const v = f === 'province' ? provinceCodeFrom(p.get(f)) : p.get(f); if (f === 'search' || [...($(f).options || [])].some(o => o.value === v)) $(f).value = v; }
   if (['areas', 'mix', 'orgs'].includes(p.get('view'))) state.view = p.get('view');
   if (p.get('metric') === 'rent') state.metric = 'rent';
+  state.t = p.get('t') && parseTime(p.get('t')) ? p.get('t') : '';
   if (p.get('area') && areaById(p.get('area'))) state.selectedArea = p.get('area');
   const areas = p.get('areas') || '';
   if (areas === 'all') { state.autoFocus = false; state.focusAreaIds = []; }
@@ -1910,7 +1941,7 @@ function restoreFromURL() {
 /** Browser back / forward (citymeter-shell): show the level the restored address names. */
 function restoreFromHistory() {
   for (const f of FIELDS) $(f).value = '';
-  Object.assign(state, {view: 'areas', metric: 'count', selectedArea: '', focusAreaIds: [], autoFocus: true, panel: overviewPanel(), history: [], buildingSel: null});
+  Object.assign(state, {view: 'areas', metric: 'count', selectedArea: '', focusAreaIds: [], autoFocus: true, panel: overviewPanel(), history: [], buildingSel: null, t: ''});
   restoreFromURL();
   $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
   update({fit: true});
