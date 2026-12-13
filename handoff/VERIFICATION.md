@@ -377,3 +377,9 @@ every building within 170 m of each point; interior points by the §8 helper).
   for two (Gaysorn Centre 306 → 271 m, second station 758 → 829 m; Thaniya Plaza 61 → 114 m). Occupancy, lease and
   snapshot figures unchanged.
 - Tests: `npm test` 201 / 201.
+- Live (citymeter.pages.dev, Cloudflare run 49101837856: 144 / 144 live checks, family check live pass; Chrome,
+  2026-12-13 18:12): cache tag `20261213-r8`; each moved office opens on its new building with the panel reading
+  “จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ยืนยันด้วยชื่อ ที่อยู่ หรือจุดชื่อในอาคาร”: Thaniya Plaza on the 29-level
+  tower with its podium (link way 155470253, ศาลาแดง (สีลม) 110 ม.), Gaysorn Centre on the Gaysorn Village mall (link
+  relation 20173918, ชิดลม 270 ม.), SV City Tower on OpenStreetMap's single outline of the SV City complex (link way
+  1353203683), which the page extrudes as one 34-level block — a coarse shape until the towers are mapped apart.
