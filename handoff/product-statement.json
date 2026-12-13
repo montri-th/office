@@ -3,7 +3,7 @@
   "schemaVersion": "1.5.0",
   "documentType": "product-statement",
   "productId": "citymeter-office",
-  "productVersion": "0.6.11",
+  "productVersion": "0.6.12",
   "updatedOn": "2026-12-13",
   "dataset_id": "research.TH.office",
   "productionDatasetCode": "office",
@@ -127,7 +127,7 @@
           "noPoint": 11
         },
         "rest": {
-          "within": 93,
+          "within": 92,
           "base": 175,
           "noPoint": 36
         }
@@ -172,12 +172,12 @@
       "rail": {
         "m": 500,
         "near": {
-          "median": 742.5,
-          "n": 166
+          "median": 750,
+          "n": 165
         },
         "far": {
           "median": 500,
-          "n": 80
+          "n": 81
         }
       },
       "outside": {
@@ -220,7 +220,7 @@
     },
     "inputs": {
       "01_OFFICES": {
-        "sha256": "9f2fa1ade532691aaba9fd829f0e504d64bddaf171ad4761f6741003a5801ce6",
+        "sha256": "ef3d8ed25aa67421bc1fadfc19ef1bac6d093100d95c41207e3c0ad77c1a628f",
         "rows": 612
       },
       "15_PROJECTS": {
