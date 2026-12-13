@@ -180,6 +180,29 @@ those groups keep their points, with the research findings in review_note (`hand
 - **Built where:** in the browser from the rows the page already holds (`js/trend-view.js#builtDocs`, the shared trend file shape `citymeter-trend/1`); no new file and no production call. The rent measure shows none: the measure is a contract.
 - **Never:** call the bars a supply, pipeline, completions or a growth; call an office record a building; add years that are not in the records; show a year without an office as no data (it is a measured 0 among the offices with a year) or an office without a year as 0.
 
+## 6b. VAT establishments registered at the building (0.7.1)
+
+Owner 2026-12-13 21:05, VERBATIM: “2. นิติบุคคลที่ผูกกับ อาคารสำนักงานแล้ว ในเวบ demo = office เราแสดงรายชื่อสถานประกอบการใน
+อาคารนั้นๆด้วยได้มั้ย … ถ้าทำได้ ขอให้ทำเลย”.
+
+- **What it lists:** for 68 of the 608 offices, the establishments of the Revenue Department's list of VAT registrants
+  (data.rd.go.th, file of 13 Nov 2026) whose registered VAT address carries the building's name and house number, or a
+  compatible address on the same road, in the same subdistrict (confidence high): tabs 37_BUILDING_LINKS (company-r1)
+  and 40_BUILDING_LINKS_R2 (company-r2) of the research sheet of CityMETER Company, joined by the office id, never by a
+  name. 6,781 establishments: each with its 13-digit number, branch (00000 = head office), registered Thai name and VAT
+  approval day; the founding year comes from digits 5–7 of a DBD number (CityMETER Company `DATA_METHOD.md` §10).
+- **File:** `data/vat-establishments.json`, written by `scripts/build-vat-establishments.py` from the exports of the two
+  tabs and Company's coded VAT table (never committed; their SHA-256 are in its meta), read the first time an office
+  opens. Empire Tower: 579 (528 head offices, 51 branches), the same as CityMETER Company counts it.
+- **On screen:** an office with links ends with “นิติบุคคลที่จด VAT ที่อยู่อาคารนี้”: the number of establishments, head
+  offices and branches, “อย่างน้อยเท่านี้ ไม่ใช่ผู้เช่าทั้งหมดของอาคาร”, the first 20 names (head offices first) and the
+  rest folded; each name opens the juristic person in CityMETER Company, and a link opens the building there. An office
+  without links says it is not matched yet (68 of 608).
+- **Never:** call the list every tenant, a headcount, leased space or an occupancy; join an establishment to an office by
+  a name; show an office without links as having none.
+- **Next:** ChatGPT was asked on 13 Dec 2026 to link the other offices by the same rule (a new tab of the company-r2
+  companion); the DBD read of CityMETER Company (crawl v2.1) adds each head office's own building and floor.
+
 ## 7. Colour and categorical rules
 
 LDS 0.9.7 (v0.9.7-owner.1, color-srgb-10, base SHA-256 d3085cbc…96): `count` and `price` 41-sample LUTs copied exactly

@@ -617,7 +617,48 @@ export function renderOffice(d, ctx = {}) {
       </details>
     </section>
     ${compsetSection(d.compset)}
+    ${vatSection(ctx.vat, r.id)}
     ${provenance(ctx, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), rent: Boolean(r.rent || d.compset?.matches)})}`;
+}
+
+/* ---------- VAT establishments registered at the building (0.7.1, CityMETER Company's building links) ----------
+ * Owner 2026-12-13 21:05, VERBATIM: “2. นิติบุคคลที่ผูกกับ อาคารสำนักงานแล้ว ในเวบ demo = office เราแสดงรายชื่อสถานประกอบการใน
+ * อาคารนั้นๆด้วยได้มั้ย … ถ้าทำได้ ขอให้ทำเลย”. data/vat-establishments.json (scripts/build-vat-establishments.py): per office,
+ * the establishments of the Revenue Department's VAT list whose registered address names the building and its number
+ * (tabs 37_BUILDING_LINKS and 40_BUILDING_LINKS_R2 of CityMETER Company, joined by the office id). At least these, never
+ * every tenant; the names are the registered Thai names (kept Thai on the English page). */
+const COMPANY_DEMO = 'https://citymeter.pages.dev/company/';
+const T = (th, en) => (LANG === 'en' ? en : th);
+const KEEP_TH = ' lang="th" translate="no"';
+const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const vatDay = n => { if (!(n > 0)) return ''; const y = Math.floor(n / 10000), m = Math.floor(n / 100) % 100, d = n % 100; return LANG === 'en' ? `${d} ${EN_MON[m - 1]} ${y}` : `${d} ${TH_MON[m - 1]} ${y + 543}`; };
+/** Founding year of a DBD registration number (digits 5–7, the Buddhist-era year), or null (CityMETER Company js/lists.js#foundedYear). */
+export function foundedYear(id) {
+  const s = String(id ?? '');
+  if (!/^\d{13}$/.test(s) || s.slice(1, 3) === '99' || !'2357'.includes(s[3])) return null;
+  const be = 2000 + Number(s.slice(4, 7));
+  return be >= 2400 && be <= 2569 ? be - 543 : null;
+}
+const companyLink = q => `${COMPANY_DEMO}?d=company&${q}${LANG === 'en' ? '&lang=en' : ''}`;
+export function vatSection(v, id) {
+  if (!v || v.failed) return '';
+  if (v.loading) return `<section class="panel-section vat-tenants"><p class="hint">${esc(T('กำลังโหลดรายชื่อผู้จด VAT ในอาคาร…', 'Loading the VAT establishments of this building…'))}</p></section>`;
+  const list = v.data?.offices?.[id], meta = v.data?.meta || {};
+  if (!list?.length) return `<p class="hint vat-none">${esc(T(`ยังไม่ได้จับคู่รายชื่อผู้จด VAT กับอาคารนี้ (จับคู่แล้ว ${num(meta.offices || 0)} จาก ${num(meta.officesInDemo || 0)} อาคาร)`, `No VAT establishments matched to this building yet (${num(meta.offices || 0)} of ${num(meta.officesInDemo || 0)} buildings matched)`))}</p>`;
+  const hq = list.filter(r => r[1] === 0).length, br = list.length - hq;
+  const row = ([cid, b, name, vat]) => {
+    const fy = foundedYear(cid);
+    const bits = [b === 0 ? T('สำนักงานใหญ่', 'Head office') : T(`สาขา ${String(b).padStart(5, '0')}`, `Branch ${String(b).padStart(5, '0')}`),
+      fy ? T(`จดตั้ง ${fy + 543}`, `founded ${fy}`) : '', vat ? T(`จด VAT ${vatDay(vat)}`, `VAT from ${vatDay(vat)}`) : ''].filter(Boolean);
+    return `<li><a class="vat-name" href="${esc(companyLink(`n=company:${cid}`))}"${KEEP_TH}>${esc(name)}</a><span class="vat-meta">${esc(bits.join(' · '))}</span></li>`;
+  };
+  const first = list.slice(0, 20), rest = list.slice(20);
+  return `<section class="panel-section vat-tenants"><div class="section-heading"><h3>${pic('chain')}${esc(T('นิติบุคคลที่จด VAT ที่อยู่อาคารนี้', 'VAT-registered juristic persons at this address'))}</h3><span class="hint">${esc(T(`${num(list.length)} สถานประกอบการ`, `${num(list.length)} ${list.length === 1 ? 'establishment' : 'establishments'}`))}</span></div>
+    <p class="fact-line">${esc(T(`สำนักงานใหญ่ ${num(hq)} · สาขา ${num(br)} · อย่างน้อยเท่านี้ ไม่ใช่ผู้เช่าทั้งหมดของอาคาร`, `${num(hq)} head ${hq === 1 ? 'office' : 'offices'} · ${num(br)} ${br === 1 ? 'branch' : 'branches'} · at least these, not every tenant of the building`))}</p>
+    <ul class="vat-list">${first.map(row).join('')}</ul>
+    ${rest.length ? `<details class="vat-more"><summary>${esc(T(`ดูอีก ${num(rest.length)} รายการ`, `${num(rest.length)} more`))}</summary><ul class="vat-list">${rest.map(row).join('')}</ul></details>` : ''}
+    <p class="hint">${esc(T('ที่มา: CityMETER Company · รายชื่อผู้ประกอบการจด VAT ของกรมสรรพากร ไฟล์ 13 พ.ย. 2569 · จับคู่ที่อยู่จด VAT กับชื่ออาคารและเลขที่ในแขวงเดียวกัน ความเชื่อมั่นสูง · ไม่ใช่จำนวนพนักงานหรือพื้นที่เช่า', 'Source: CityMETER Company · Revenue Department list of VAT registrants, file of 13 Nov 2026 · registered VAT address matched to the building name and number in the same subdistrict, high confidence · not staff or leased space'))} · <a class="source-link" href="${esc(companyLink(`e=building:${id}`))}">${esc(T('ดูอาคารนี้ในเดโม Company', 'See this building in the Company demo'))}</a></p></section>`;
 }
 
 /** Terrain chips (js/shell/terrain.js#terrainChips) as fact chips; '' when nothing is known. */

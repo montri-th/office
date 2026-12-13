@@ -91,6 +91,7 @@ const mobilePortrait = () => matchMedia('(max-width: 760px) and (orientation: po
 
 const state = {
   data: null, index: null, provincesGeo: null, frames: null,
+  vat: null, vatTask: null, vatFailed: false, // 0.7.1 · data/vat-establishments.json, read when an office first opens
   scopeRows: [], baseRows: [], rows: [], insight: null,
   view: 'areas', page: 0, metric: 'count', stationById: new Map(), stationProfile: null, stations: null,
   focusAreaIds: [], autoFocus: true, focusIds: [], selectedArea: '', selectedId: '',
@@ -346,7 +347,19 @@ const countClassOf = a => state.areaModel?.byId.get(a.id)?.fill || 'var(--scale-
 function panelCtx() {
   const f = values();
   const osm = /planet\/(\d{4})(\d{2})(\d{2})_/.exec(state.tileTemplate || '');
-  return {meta: state.data.meta || {}, unit: unit(), index: state.index, filtered: NARROWING.some(k => f[k]), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : ''};
+  return {meta: state.data.meta || {}, unit: unit(), index: state.index, filtered: NARROWING.some(k => f[k]), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : '',
+    vat: state.vat ? {data: state.vat} : state.vatFailed ? {failed: true} : {loading: true}};
+}
+/* VAT establishments of each office building (0.7.1, data/vat-establishments.json from CityMETER Company), read the
+ * first time an office opens; the panel redraws when it arrives. */
+function loadVat() {
+  if (state.vat || state.vatTask) return state.vatTask;
+  state.vatTask = fetchJSON(`data/vat-establishments.json${RELEASE ? `?v=${RELEASE}` : ''}`, {timeout: 45000}).then(j => {
+    if (!j?.offices) throw new Error('Invalid VAT establishments');
+    state.vat = j;
+    if (state.panel.mode === 'office') renderPanel();
+  }).catch(e => { state.vatFailed = true; state.vatTask = null; partial('data/vat-establishments.json'); console.warn('VAT establishments unavailable', e); if (state.panel.mode === 'office') renderPanel(); });
+  return state.vatTask;
 }
 
 /* ---------- offices by year built (TS-22) ---------- */
@@ -406,7 +419,7 @@ function renderPanel(summary = summarize(state.rows)) {
   if (mode === 'area') html = renderArea(buildAreaProfile(state.scopeRows, id, state.index, groups, {metric, evidence: state.data.evidence}), countClassOf, ctx);
   else if (mode === 'station') html = renderStation(state.stationProfile, ctx);
   else if (mode === 'building') html = renderBuilding(buildBuildingProfile(currentBuilding(), state.index, groups), ctx);
-  else if (mode === 'office') html = renderOffice(buildOfficeDetail(rowById(id), {scopeRows: state.scopeRows, allRows: state.data.rows, index: state.index, groups, building: officeBuilding(id)}), ctx);
+  else if (mode === 'office') { loadVat(); html = renderOffice(buildOfficeDetail(rowById(id), {scopeRows: state.scopeRows, allRows: state.data.rows, index: state.index, groups, building: officeBuilding(id)}), ctx); }
   state.renderedSig = panelSpatialSig();
   if (!html) {
     const f = values();

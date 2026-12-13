@@ -25,3 +25,4 @@ Links:
 Deep links: ?area={district code} · ?province={code} · ?office={Office ID} · ?station={station id} · ?metric=rent · ?view=areas|mix|orgs · ?areas=all
 
 Attribution: CityMETER (Landometer); OpenStreetMap contributors (ODbL) for buildings and the basemap via OpenMapTiles/OpenFreeMap; CityMETER Building V4 where drawn; SRTM terrain via Terrain Tiles on AWS where drawn.
+- VAT establishments at a building (0.7.1): data/vat-establishments.json — for 68 offices, the Revenue Department VAT registrants whose registered address names the building and its number (CityMETER Company tabs 37_BUILDING_LINKS and 40_BUILDING_LINKS_R2, joined by office id); at least these, not every tenant.
