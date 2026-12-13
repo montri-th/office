@@ -396,7 +396,7 @@ VAT establishments at the building (owner 2026-12-13 21:05; `DATA_METHOD.md` §6
   office without links reads “ยังไม่ได้จับคู่รายชื่อผู้จด VAT กับอาคารนี้ (จับคู่แล้ว 68 จาก 608 อาคาร)”.
 
 Live (citymeter.pages.dev, Cloudflare run 49124439960: 144 / 144 live checks, family check live pass; GitHub Pages
-attestation 299 ok, 0 failed; Chrome, 2026-12-13 22:00–22:20): cache tag `20261213-r10`; Empire Tower ends with
+attestation 299 ok, 0 failed; Chrome, 2026-12-13 21:57–22:12): cache tag `20261213-r10`; Empire Tower ends with
 “นิติบุคคลที่จด VAT ที่อยู่อาคารนี้ · 579 สถานประกอบการ · สำนักงานใหญ่ 528 · สาขา 51”, 20 names and 559 folded; the first
 name (บริษัท 123 เซอร์วิส จำกัด) opens its card in CityMETER Company 0.4.8 (head office แขวงยานนาวา เขตสาทร, VAT from
 7 Aug 2012, building field เอ็มไพร์ ทาวเวอร์, a button to its building in 3D).
