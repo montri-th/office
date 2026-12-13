@@ -1,31 +1,31 @@
 {
- "release": "office-data-2026-11-21",
+ "release": "office-data-2026-12-13",
  "sheet": {
   "title": "CityMETER Office — Venue, Company & Building Research Master 2026-10-24",
-  "readOn": "2026-11-21",
+  "readOn": "2026-12-13",
   "inputs": {
    "01_OFFICES": {
-    "sha256": "fada793bf5ccf423b2a3bda497642c26b8edc89aa3bf5cb2dcef82f8a7af6fd2",
+    "sha256": "9f2fa1ade532691aaba9fd829f0e504d64bddaf171ad4761f6741003a5801ce6",
     "rows": 612
    },
    "15_PROJECTS": {
-    "sha256": "5b73332e8c4b4c37b3ac8e18d2e04844c1fd4e58180792b51f71c2ddc5463b2c",
+    "sha256": "ebd40330faf81cb7b2f847f59a60e37dc1905c398037c4e904fd2deed505cfc2",
     "rows": 76
    },
    "18_ORGANIZATIONS": {
-    "sha256": "e94d4b977467ffa9d9ca453112b4a480ae2517a8e8e6adbd15e8247f115c314a",
+    "sha256": "951249de45cadce334ab15d178b242461b0c9a61276a3bae2c3f5a6f625d498b",
     "rows": 80
    },
    "19_ORGANIZATION_ROLES": {
-    "sha256": "8d82748893790bcec2006dce5585ee5eefeb00d24787963da2a7eb4632f4db2b",
+    "sha256": "737c32e712163fd9b240cef343f72c998d575564c5674df68461d949c7636bbb",
     "rows": 582
    },
    "23_OFFICE_ALIASES": {
-    "sha256": "7aa840aa4ffcd95f024575edade866a68d1fde0491b6327b801215c6132c3acd",
+    "sha256": "5b9a580d2bbe439d2d1d0f99923b52e818bf767487ceccbc56e7b554266ba793",
     "rows": 1068
    },
    "28_OFFICE_METRICS": {
-    "sha256": "dd1b97d5804c58c63e5e642e16fea6d30e9f17d3f997a25d9717dcd83defa3e5",
+    "sha256": "f552498f9c5a49922cd7f47956c86e776c5e93c8208c2a2ff6385dd45e9ac024",
     "rows": 612
    }
   }
@@ -77,13 +77,13 @@
   "namePointDisagree": 0,
   "namePointDisagreeSample": [],
   "coordinateBases": {
-   "จุดจาก CityMETER production (รวมการแก้ไขในชีต)": 333,
+   "จุดจาก CityMETER production (รวมการแก้ไขในชีต)": 332,
+   "จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ชื่อตรงกัน": 10,
    "จุดจากแหล่งข้อมูล": 1,
    "จุดแผนที่ที่องค์กรหรือผู้ดำเนินการเผยแพร่": 11,
    "จุดตามที่แหล่งเผยแพร่": 45,
    "จุดบนแผนที่ของแหล่งที่ระบุชื่อสำนักงาน (ตรวจข้ามแหล่ง)": 16,
    "พิกัดที่หน้าทางการระบุ": 3,
-   "จุดตัวแทนภายในรูปอาคาร OpenStreetMap ที่ชื่อตรงกัน": 9,
    "จุดของสถานที่ที่เจ้าของหรือผู้ใช้อ้างถึง": 9
   }
  },
@@ -94,8 +94,8 @@
  "files": [
   {
    "path": "data/offices.json",
-   "bytes": 262239,
-   "sha256": "4d225abba080832c99f5952decae6843cdaea1b1b490d7e39a7ac942728e6a77"
+   "bytes": 262238,
+   "sha256": "80db31f3411d4ce3b3c202899f1ac16a6ebd4d905b9b29cb6c1bf15a014b6207"
   }
  ]
 }

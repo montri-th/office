@@ -156,3 +156,31 @@ https://citymeter.pages.dev/office/?d=office&at=BKK” and “นำผลลั
 - On citymeter.pages.dev in the owner's Chrome, 26 พ.ย. 2569 08:49–08:52: Park Silom's card shows its logo on the dark plate beside the name (cache tag `20261126-r1`, image loaded); The Unicorn in English (`lang=en`) shows its logo, image loaded.
 - Not verified: 393 px on the live site (checked locally before release), a real phone, browsers other than Chrome.
 
+## 7. Release 0.6.11 (2026-12-13, Asia/Bangkok)
+
+Owner 2026-12-13 10:56, VERBATIM: “…สองข้อด้านบนให้ปรับตามที่พี่แนะนำ” (Empire Tower's point; the other item was the
+family's D35 round, release 0.6.10).
+
+- Research master, 01_OFFICES row OFF-114AC534D416 (sheet row 77): latitude 13.720401, longitude 100.530418,
+  coordinate_basis `representative_point_inside_exact_named_original_OSM_building_polygon`, building_join_status
+  `source_point_containment`, building_id `osm:way/32004527`, and a dated line appended to review_note. Written by ChatGPT
+  on Claude's instruction after confirming the old values (13.7163612, 100.5231307, `repository_insert_plus_amendments`,
+  `osm:way/1496838756`); read back by Claude from Google's CSV export of the tab: all six cells as written.
+- Evidence: OpenStreetMap way 32004527 (`building=commercial`, `name=Empire Tower`, `wikidata=Q120546`,
+  `note:building:levels=60`, version 12 of 2024-06-04); the new point is its pole of inaccessibility rounded to six
+  decimals, 23 m from the nearest wall. The old point's building, way 1496838756, is `building=yes` with no name, about
+  66 m², 906 m from the new point.
+- Inputs: the six tabs exported to CSV on 2026-12-13 by ChatGPT (SHA-256 and rows in `meta.inputs`), kept out of the
+  repository. The export wrote `occupancy_rate` of `28_OFFICE_METRICS` as stored fractions; the 18 filled cells were set to
+  the sheet's displayed percentages read from Google's own CSV export of the tab (each fraction equals its percentage).
+- Build: `python3 -I scripts/build-data.py --csv <tabs> --read-on 2026-12-13 --index data/area-index.json --frames
+  data/frames --transit <montri-th/transit @5f5232d> --out .` → `data/offices.json` SHA-256
+  `80db31f3411d4ce3b3c202899f1ac16a6ebd4d905b9b29cb6c1bf15a014b6207`.
+- Compared with 0.6.10, everything published is equal except: Empire Tower (latitude, longitude, coordinate basis,
+  building link, nearest rail station and its distance), the longitudes of Sathorn Thani 2 (100.530618 → 100.530617) and
+  M.Thai Tower at All Seasons Place (100.547509 → 100.547508), whose cells now hold seven decimals, and
+  `meta.checks.coordinateBases` (production points 333 → 332, OSM named-building points 9 → 10).
+- Scan (OpenFreeMap z14 tiles of all 427 points, 2026-12-13): 280 points in an OpenStreetMap building, 147 in none; of
+  189 offices with 20 floors or more, Empire Tower alone stood in a building under 400 m², and 58 stand in no building.
+- Tests: `npm test` 195 / 195.
+
