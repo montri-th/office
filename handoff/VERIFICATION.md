@@ -383,3 +383,14 @@ every building within 170 m of each point; interior points by the §8 helper).
   tower with its podium (link way 155470253, ศาลาแดง (สีลม) 110 ม.), Gaysorn Centre on the Gaysorn Village mall (link
   relation 20173918, ชิดลม 270 ม.), SV City Tower on OpenStreetMap's single outline of the SV City complex (link way
   1353203683), which the page extrudes as one 34-level block — a coarse shape until the towers are mapped apart.
+
+## 12. Release 0.7.1 (2026-12-13, Asia/Bangkok)
+
+VAT establishments at the building (owner 2026-12-13 21:05; `DATA_METHOD.md` §6b). Local checks before the release:
+
+- `scripts/build-vat-establishments.py` on the exports of 37_BUILDING_LINKS and 40_BUILDING_LINKS_R2 and CityMETER
+  Company's coded table of company-r2: 68 offices, 6,781 establishments, every venue id an office of this demo, no link
+  without its establishment. Empire Tower 579 (528 head offices, 51 branches), as CityMETER Company counts it.
+- `npm test` 206/206 (`tests/vat-establishments.test.js` new). Headless Chrome on the local tree: Empire Tower lists 579
+  (20 shown, 559 folded), Thai at 1280 px and English at 393 px with no untranslated text and no horizontal scroll; an
+  office without links reads “ยังไม่ได้จับคู่รายชื่อผู้จด VAT กับอาคารนี้ (จับคู่แล้ว 68 จาก 608 อาคาร)”.

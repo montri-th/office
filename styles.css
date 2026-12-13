@@ -833,3 +833,11 @@ td.num, th.num { text-align: right; }
      took the caption size (0.75rem, LDS type scale; navigation.css). */
   .metrics.compact:has(> .metric:nth-child(4)) { display: grid; grid-template-columns: repeat(4, minmax(min-content, auto)); justify-content: space-between; }
 }
+
+/* 0.7.1 · VAT establishments registered at the building (CityMETER Company's building links) */
+.vat-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.vat-list li { display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
+.vat-name { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+.vat-meta { font-size: 11.5px; line-height: 1.5; color: var(--text-metadata); }
+.vat-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 13px; }
+.vat-none { margin: 10px 0 0; }
