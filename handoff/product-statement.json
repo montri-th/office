@@ -3,7 +3,7 @@
   "schemaVersion": "1.5.0",
   "documentType": "product-statement",
   "productId": "citymeter-office",
-  "productVersion": "0.6.15",
+  "productVersion": "0.6.16",
   "updatedOn": "2026-12-13",
   "dataset_id": "research.TH.office",
   "productionDatasetCode": "office",
@@ -220,7 +220,7 @@
     },
     "inputs": {
       "01_OFFICES": {
-        "sha256": "a232293e6b34fb6da2376a5f5c08ab4724204a9d6e6143788d7c5d5d372361ef",
+        "sha256": "e9b04ed2565d0ab0fe2d6505cc9727bf3347084d395e827f71baafd2d06cba8a",
         "rows": 612
       },
       "15_PROJECTS": {
