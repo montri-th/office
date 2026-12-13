@@ -3,7 +3,7 @@
 How `data/offices.json` is built, what one row and one figure mean, and what the demo never claims. Every number below is
 a snapshot of the data of release 0.5.5 (built 2026-11-21 from the research master tabs exported that day; rebuilt for
 0.6.11 on 2026-12-13 with Empire Tower's point moved into its building, `handoff/VERIFICATION.md` §7, and for 0.6.12 the
-same day with 45 more tall offices' points moved into their buildings, §8, and for 0.6.13 with One Pacific Place's, §9; the sheet's own
+same day with 45 more tall offices' points moved into their buildings, §8, and for 0.6.13 with One Pacific Place's, §9, and for 0.6.14 with Sathorn Thani 1 and 2's building links, §10; the sheet's own
 checks run 2026-10-24 to 2026-11-20, where 2026-11-20 is the leasable-area check of section 2); the page computes
 everything from the data at run time, so these are fixtures, not constants.
 
@@ -126,6 +126,13 @@ supply note gives), 22 levels; basis `representative_point_inside_exact_named_or
 Tower (`handoff/VERIFICATION.md` §9). Fourteen other buildings still hold two or three office rows each; some are one
 building by design (a coworking floor in its tower, one outline for a complex), the others are left to the research
 team (§9 lists them).
+
+Release 0.6.14 (2026-12-13) linked Sathorn Thani 1 (OFF-27E6F05D17C8) and Sathorn Thani 2 (OFF-2EC4F549C0B7) to their own
+buildings. Both rows had linked way 445154875, the outline of No. 90 ถนนสาทรเหนือ that holds both points; OpenStreetMap
+maps the two towers inside it as building parts named อาคารสาธรธานี 1 (way 157054617, 20 levels, 68 m) and อาคารสาธรธานี 2
+(way 157054616, 19 levels, 68 m), and each row's point lies inside its own part (Overpass, 13 Dec). Only building_id
+changed; the points stay where they were (`handoff/VERIFICATION.md` §10). The ten buildings that still hold two or three
+office rows without a design reason are with the research team; each of those rows carries a dated line in review_note.
 
 ## 5. Context (straight lines, build time)
 
