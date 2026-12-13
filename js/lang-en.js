@@ -357,6 +357,7 @@ export default {
     'สถานีรถไฟฟ้า · น้ำเงิน': 'Rail station · Blue',
     // Strings of other views (static check of js/*.js)
     'CityMETER Building V4 และ OpenStreetMap': 'CityMETER Building V4 and OpenStreetMap',
+    'ความสูงประมาณจากแบบจำลองของ CityMETER Building V4': 'Height estimated by the CityMETER Building V4 model',
     'กดเพื่อดูจังหวัด': 'select to view the province',
     'กดเพื่อสำรวจพื้นที่': 'select to explore the area',
     'กดเพื่อสำรวจ': 'select to explore',
