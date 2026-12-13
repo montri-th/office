@@ -231,6 +231,9 @@ check of the afternoon).
   building that holds an office's point is drawn even when an OpenStreetMap building stands within 20 m, unless an
   OpenStreetMap building holds the point. `scripts/build-data.py#COORD` names the new bases; `js/lang-en.js` their English.
 - Tests: `npm test` 198 / 198 (`tests/massing-d36.test.js` new).
+- Live (citymeter.pages.dev, Cloudflare run 49090352616: 144 / 144 live checks, family check live pass; Chrome,
+  2026-12-13 16:05): cache tag `20261213-r4`; Ari Hills (OFF-932757EFA27F) opens on the CityMETER Building V4 tower of
+  76 m that holds its point (D36), not on the 11 m neighbour.
 
 ## 9. Release 0.6.13 (2026-12-13, Asia/Bangkok)
 
@@ -271,3 +274,7 @@ Pacific Place separately: way 157851460, named One Pacific Place, No. 140 Sukhum
   Building, No. 90; two smaller ways named อาคารสาธรธานี 1 and 2 are mapped 26–44 m from the rows' points); Thaniya Plaza and its BTS Wing (43268017); Tonson
   Building and Tonson Tower (331967759). Each needs its own evidence; left to the research team.
 - Tests: `npm test` 198 / 198.
+- Live (citymeter.pages.dev, Cloudflare run 49091828180: 144 / 144 live checks, family check live pass; Chrome,
+  2026-12-13 16:25): cache tag `20261213-r5`; One Pacific Place opens on its own building (OpenStreetMap, drawn 83 m
+  from the CityMETER Building V4 height of the same building), the panel reads “จุดตัวแทนภายในรูปอาคาร OpenStreetMap
+  ที่ชื่อตรงกัน” and นานา (สุขุมวิท) 120 ม.; Two Pacific Place opens on its own 125 m building.
