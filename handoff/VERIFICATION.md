@@ -322,3 +322,58 @@ m inside its walls, Sathorn Thani 2's 8 m; 44 m is Sathorn Thani 1's distance to
   2026-12-13 17:40): cache tag `20261213-r6` on every entry file; Sathorn Thani 1's panel links way 157054617 and
   Sathorn Thani 2's links way 157054616, the อาคาร line reading “หมุดอยู่ในรูปอาคาร · OpenStreetMap”; neither links way
   445154875.
+
+## 11. Release 0.6.16 (2026-12-13, Asia/Bangkok)
+
+The ten groups §10 left to the research team went to ChatGPT for web research (owner 2026-12-13 17:13, VERBATIM:
+“อย่าลืมแบ่งงานให้ chatgpt ด้วย”; brief “Office r6 research”, no sheet writes): addresses, floors and sources for the 18
+rows. ChatGPT reported every row tied to a building by its sources. Claude spot-checked the sources on the web (Cushman
+& Wakefield listings for Tonson Tower, Thaniya Towers A and B, Manoonpol 1 and 2, SV City Tower; CTBUH for SVOA Tower;
+Bangkok Post and the owner's site for Gaysorn Centre) and checked every group against OpenStreetMap (Overpass, 13 Dec,
+every building within 170 m of each point; interior points by the §8 helper).
+
+- Moved, three rows (the building is in OpenStreetMap and the evidence names it):
+  - Thaniya Plaza (OFF-085BADBAE540): Thaniya Tower A, 29 floors (Bangkok Office Finder, Lazudi) → way 155470253 (name
+    Thaniya Shopping Center, building:levels 29, height 114 m, addr:street “52 Si Lom Rd”), the only 29-level building
+    there; 13.729125, 100.533469, 14.8 m from its walls, also inside the podium way 200890475 (ศูนย์การค้าธนิยะ, No.
+    52). Basis `…alias_named_levels_match`. Its old point stays with the BTS Wing row in way 43268017 (name Thaniya
+    Building, the BTS Wing's other name, 11 floors).
+  - Gaysorn Centre (OFF-295F68029B4B): Gaysorn Plaza was renamed Gaysorn Centre (Bangkok Post, 22 Apr 2023), one of the
+    three Gaysorn Village buildings with Gaysorn Tower and Gaysorn Amarin (owner) → relation 20173918 (name Gaysorn
+    Village, shop=mall, 6 levels, wikidata Q1021951, whose Wikipedia article reads “previously Gaysorn Plaza”);
+    13.745048, 100.540716, 21.4 m from the walls of its larger outer ring, inside no other building. Basis
+    `…alias_named_former_name_verified`; building_id `osm:relation/20173918`. The old point was in Gaysorn Office Tower
+    (way 332660380).
+  - SV City Tower (OFF-30E543AA7948): No. 896 Rama 3 (Cushman & Wakefield); SVOA Tower is another building (No. 900 by
+    ChatGPT's reading of a 56-1 filing) → way 1353203683 (addr:housenumber 896, addr:housename SV City,
+    building=apartments, 34 levels), OpenStreetMap's single outline of the whole SV City complex; 13.672581, 100.543476,
+    37.2 m from its walls, inside no other building. Basis `…address_number_and_housename_match`. The old point is
+    shared with IT Profressional Tower in way 223171027 (name เอสวี ทาวเวอร์, 30 levels, no number).
+- Not moved, fifteen rows (dated finding in review_note): Taisin Square Buildings 1–3 (three buildings by the sources,
+  one outline in OpenStreetMap); 140 Wireless (its point is in an unnamed 25-level part, way 1135149128, inside the No.
+  140/1 outline way 145574808; the owner says it was rebuilt on the Kian Gwan House I site) and Kian Gwan House (No.
+  140/1, Kian Gwan House II; its point is in the outline outside every part); Bangna Complex Office Tower and Thodsaphol
+  Land 4 (one building under two names by the sources — a duplicate for the research team); Finansa / Italthai Tower BO4
+  (No. 2032 by the sources, not mapped; a building named Italthai, way 331966753, 92 m away has no number or levels); IT
+  Profressional Tower (= SVOA Tower by the 56-1 filing ChatGPT read; way 223171027 not confirmed as SVOA, 30 levels
+  against 36 floors); Manoonpol Buildings 1 and 2 (Nos. 2884 and 2884/1, one outline); Phanjaphum Buildings 1 and 2 (11
+  and 16 floors, one outline of 18 levels); Thaniya Plaza BTS Wing (already in way 43268017, Thaniya Building); Tonson
+  Building (No. 50 Soi Tonson by the sources, not mapped; its point is in way 331967759, No. 900 Ploenchit with
+  addr:housename อาคารต้นสน, the number of Tonson Tower).
+- Corrections in the sheet notes: the round-5 note on Tonson Building called way 331967759 name=Tonson Tower (it carries
+  addr:housename อาคารต้นสน); the round-5 notes on Sathorn Thani 1 and 2 called the outline name=Sathorn Thani Building
+  (it is addr:housename). Round 6 appends the corrections.
+- Research master, 01_OFFICES (round 6, written by ChatGPT on Claude's instruction): the six cells of the three moved
+  rows (latitude, longitude, coordinate_basis, building_id, building_join_status `source_point_containment`,
+  building_join_method `original_osm_polygon_containment`) and a dated review_note line on 20 rows.
+- Read-back (18:04; gviz CSV of the tab, the eight columns of §9): the 20 rows equal in building_id, review_note and the
+  other seven cells; the other 592 rows equal to the 0.6.14 input.
+- Inputs: 01_OFFICES = 0.6.14's input with round 6 applied (SHA-256 e9b04ed2…d06cba8a, 612 rows, kept out of the
+  repository); the other five tabs as in §7.
+- Build: the §7 command → `data/offices.json` SHA-256
+  `607a3a58b375def99d26034aedbc42798ed96c537057a020c905c21a0c0cb741`.
+- Compared with 0.6.15 (link indices resolved): only the three moved rows change — point, coordinate basis (CityMETER
+  production → confirmed by name, address or named point: 286 → 283 and 13 → 16), building link, and the nearest station
+  for two (Gaysorn Centre 306 → 271 m, second station 758 → 829 m; Thaniya Plaza 61 → 114 m). Occupancy, lease and
+  snapshot figures unchanged.
+- Tests: `npm test` 201 / 201.

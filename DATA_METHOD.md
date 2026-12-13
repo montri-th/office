@@ -3,7 +3,7 @@
 How `data/offices.json` is built, what one row and one figure mean, and what the demo never claims. Every number below is
 a snapshot of the data of release 0.5.5 (built 2026-11-21 from the research master tabs exported that day; rebuilt for
 0.6.11 on 2026-12-13 with Empire Tower's point moved into its building, `handoff/VERIFICATION.md` §7, and for 0.6.12 the
-same day with 45 more tall offices' points moved into their buildings, §8, and for 0.6.13 with One Pacific Place's, §9, and for 0.6.14 with Sathorn Thani 1 and 2's building links, §10; the sheet's own
+same day with 45 more tall offices' points moved into their buildings, §8, and for 0.6.13 with One Pacific Place's, §9, and for 0.6.14 with Sathorn Thani 1 and 2's building links, §10, and for 0.6.16 with three more points moved, §11; the sheet's own
 checks run 2026-10-24 to 2026-11-20, where 2026-11-20 is the leasable-area check of section 2); the page computes
 everything from the data at run time, so these are fixtures, not constants.
 
@@ -133,6 +133,15 @@ maps the two towers inside it as building parts named อาคารสาธ�
 (way 157054616, 19 levels, 68 m), and each row's point lies inside its own part (Overpass, 13 Dec). Only building_id
 changed; the points stay where they were (`handoff/VERIFICATION.md` §10). The ten buildings that still hold two or three
 office rows without a design reason are with the research team; each of those rows carries a dated line in review_note.
+
+Release 0.6.16 (2026-12-13) moved three of those offices into their own buildings, on ChatGPT's web research (Office r6
+research) checked against OpenStreetMap: Thaniya Plaza (OFF-085BADBAE540) into the 29-level building OpenStreetMap names
+Thaniya Shopping Center (way 155470253; Thaniya Tower A has 29 floors), Gaysorn Centre (OFF-295F68029B4B) into the
+Gaysorn Village mall (relation 20173918; Gaysorn Plaza was renamed Gaysorn Centre) and SV City Tower (OFF-30E543AA7948)
+into the outline of No. 896 Rama 3 named SV City (way 1353203683, the whole complex). Each keeps its evidence in
+`coordinate_basis` (`…alias_named_levels_match`, `…alias_named_former_name_verified`,
+`…address_number_and_housename_match`), read as “ยืนยันด้วยชื่อ ที่อยู่ หรือจุดชื่อในอาคาร”. The fifteen other rows of
+those groups keep their points, with the research findings in review_note (`handoff/VERIFICATION.md` §11).
 
 ## 5. Context (straight lines, build time)
 
