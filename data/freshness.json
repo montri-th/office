@@ -1,0 +1,13 @@
+{
+ "schema": "citymeter-freshness/1",
+ "demo": "office",
+ "builtOn": "2026-12-25",
+ "sources": [
+  {"id": "office-register", "th": "อาคารและสำนักงาน · ทะเบียนวิจัย CityMETER", "en": "Office buildings and premises · CityMETER research register", "cycle": "round", "newest": "2026-11-20", "readOn": "2026-12-13", "lateAfterDays": 365, "lane": "B", "uses": ["count", "map", "answer", "ranking"], "from": {"newest": "data/offices.json#meta.checkedOn", "readOn": "data/offices.json#meta.readOn", "cycle": "DATA_METHOD.md: “research master tabs exported that day”"}},
+  {"id": "asking-rents", "th": "ค่าเช่าที่ประกาศบนหน้าสาธารณะ", "en": "Asking rents on public listing pages", "cycle": "round", "newest": "2026-10", "readOn": "2026-12-13", "lateAfterDays": 365, "lane": "B", "uses": ["count"], "from": {"newest": "data/offices.json#meta.rentMonths[-1]", "readOn": "data/offices.json#meta.readOn", "cycle": "DATA_METHOD.md: “listing months”"}},
+  {"id": "legacy-rents", "th": "ราคาเดิมของ CityMETER ที่ไม่ระบุช่วงเวลา", "en": "CityMETER’s older prices, without a period", "cycle": "unknown", "newest": null, "readOn": null, "lateAfterDays": null, "lane": "A", "uses": ["place"], "from": {}},
+  {"id": "vat-list", "th": "ผู้จดทะเบียนภาษีมูลค่าเพิ่มในอาคาร · กรมสรรพากร", "en": "VAT registrants in the building · Revenue Department", "cycle": "unknown", "newest": "2026-11-13", "readOn": null, "lateAfterDays": null, "lane": "B", "uses": ["vat-tenants", "vat-list"], "from": {"newest": "data/vat-establishments.json#meta.source|date"}},
+  {"id": "rail-stations", "th": "สถานีรถไฟฟ้า · CityMETER Transit", "en": "Rail stations · CityMETER Transit", "cycle": "round", "newest": "2026-10-31", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["aha-rail", "rail-compare", "action=select-station"], "from": {"newest": "data/offices.json#meta.context.rail.asOf", "cycle": "DATA_METHOD.md: “transit-data-”"}}
+ ],
+ "noFigures": {"data/area-index.json": "outlines and names of areas and lines", "data/office-logos.json": "logos", "data/provinces.geojson": "outlines and names of areas and lines"}
+}

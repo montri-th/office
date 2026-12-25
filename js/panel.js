@@ -456,30 +456,31 @@ function rentList(rows, limit = 8) {
 export function renderArea(p, classOf, ctx = {}) {
   if (!p) return '';
   const unit = ctx.unit, a = p.area, w = p.words, rent = unit.id === 'rent';
-  const place = `${w.area}${a.name}`, prov = provinceName(a.province);
+  // `p.sub` (js/sublevel.js#subView): the same reading for a subdistrict; `prov` is then the area above it, its district.
+  const sub = p.sub || null, place = `${w.area}${a.name}`, prov = sub ? sub.over : provinceName(a.province);
   const tie = t => (t ? ' (ร่วม)' : '');
-  const rank = p.rank ? `<p class="rank-line">${pic('rank')}${rent ? 'ค่าเช่าสูงอันดับ' : 'อันดับ'} ${num(p.rank)}${tie(p.rankTied)} จาก ${num(p.rankOf)} ทั่วประเทศ${p.rankProvince && p.rankProvinceOf > 1 ? ` · ${num(p.rankProvince)}${tie(p.rankProvinceTied)} จาก ${num(p.rankProvinceOf)} ใน${esc(prov)}` : ''}</p>` : '';
+  const rank = sub ? sub.rank && `<p class="rank-line">${pic('rank')}${esc(sub.rank)}</p>` : p.rank ? `<p class="rank-line">${pic('rank')}${rent ? 'ค่าเช่าสูงอันดับ' : 'อันดับ'} ${num(p.rank)}${tie(p.rankTied)} จาก ${num(p.rankOf)} ทั่วประเทศ${p.rankProvince && p.rankProvinceOf > 1 ? ` · ${num(p.rankProvince)}${tie(p.rankProvinceTied)} จาก ${num(p.rankProvinceOf)} ใน${esc(prov)}` : ''}</p>` : '';
   const listLimit = 30;
   const share = p.count && p.provinceCount ? pct(p.count, p.provinceCount) : '—';
   const shareDetail = p.count && p.provinceCount ? `${num(p.count)} จาก ${num(p.provinceCount)} แห่งของ${prov}` : '';
   const railShare = p.rail?.base ? pct(p.rail.within, p.rail.base) : '—';
   const head = `<section class="detail-head">
       <button type="button" class="btn quiet back" data-action="back">กลับ</button>
-      <p class="eyebrow">${esc(w.area)} · <button type="button" class="link-button" data-action="select-province" data-id="${esc(a.province)}">${esc(prov)}</button></p>
+      <p class="eyebrow">${esc(w.area)} · ${sub ? `<button type="button" class="link-button" data-action="select-area" data-id="${esc(sub.district)}">${esc(prov)}</button> · ` : ''}<button type="button" class="link-button" data-action="select-province" data-id="${esc(a.province)}">${esc(sub ? sub.province : prov)}</button></p>
       <h2>${esc(place)}</h2>${LANG === 'en' ? `<p class="subtle" lang="th" translate="no">${esc(place)}</p>` : a.nameEn ? `<p class="subtle">${esc(a.nameEn)}</p>` : ''}
       ${rank}
       <div class="metrics compact">${metricTile(p.count, 'แห่ง', 'building')}${rentTile(p.rent, place)}${metricTile(share, `ของ${prov}`, 'province', shareDetail)}${metricTile(railShare, 'ใกล้รถไฟฟ้า', 'rail', p.rail?.base ? railDetail(p.rail) : '')}</div>
-      ${selectionNote(p, place, ctx)}
-      ${actionBar({kind: 'area', area: {place, province: prov}})}
-      <div class="detail-actions">${p.count ? '<button type="button" class="btn" data-action="open-table">ดูรายชื่อ</button><button type="button" class="btn quiet" data-action="open-charts">เปรียบเทียบพื้นที่</button>' : ''}${link(productionLink({province: a.province, area: a.id}), 'ดูใน CityMETER', 'btn quiet source-link')}</div>
+      ${sub?.note || selectionNote(p, place, ctx)}
+      ${actionBar({kind: 'area', area: {place, province: sub ? sub.where : prov}})}
+      <div class="detail-actions">${p.count ? '<button type="button" class="btn" data-action="open-table">ดูรายชื่อ</button><button type="button" class="btn quiet" data-action="open-charts">เปรียบเทียบพื้นที่</button>' : ''}${link(sub ? sub.href : productionLink({province: a.province, area: a.id}), 'ดูใน CityMETER', 'btn quiet source-link')}</div>
     </section>
 `;
-  const boundary = `${place} ${prov}`;
+  const boundary = `${place} ${sub ? sub.where : prov}`;
   if (!p.count) return `${head}${trendSection(ctx)}${provenance(ctx, boundary, {trend: trendOf(ctx)})}`;
   const rents = p.rentRows.length ? `<section class="panel-section"><div class="section-heading">${heading('price', 'ค่าเช่าที่ประกาศ')}<span class="hint">/ตร.ม./เดือน</span></div>${rentList(p.rentRows)}
     ${p.provinceRent.n >= RENT_MIN_N ? `<p class="fact-line" title="ค่ากลางของค่าเช่าเริ่มต้นที่ประกาศทุกรายการใน${esc(prov)}">${pic('price', 'fact-icon')}ทั้ง${esc(prov)} ${nw(`<strong class="data-number">${baht(Math.round(p.provinceRent.median))}</strong>`)} · ${nw(`${num(p.provinceRent.n)} ราคา`)}</p>` : ''}</section>` : '';
   const orgs = p.orgs.length ? `<section class="panel-section"><div class="section-heading">${heading('chain', 'องค์กร')}<span class="hint">ระบุองค์กร ${num(p.withOrg)} แห่ง</span></div>${orgChips(p.orgs)}</section>` : '';
-  return `${head}    <section class="panel-section"><div class="section-heading">${heading('segment', 'รูปแบบสำนักงาน')}<span class="hint">แห่ง</span></div>${groupBars(p.byGroup)}</section>
+  return `${head}${ctx.subareas || ''}    <section class="panel-section"><div class="section-heading">${heading('segment', 'รูปแบบสำนักงาน')}<span class="hint">แห่ง</span></div>${groupBars(p.byGroup)}</section>
     ${rents}
     <section class="panel-section"><div class="section-heading">${heading('relief', 'ความสูงอาคาร')}<span class="hint">แห่ง</span></div>${sizeBars(p.sizes)}</section>
     ${stationRanking(p.stations, {title: 'สถานีใกล้สำนักงาน'})}
