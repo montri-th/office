@@ -1,5 +1,7 @@
 # CityMETER Office 0.1.0 — verification
 
+**Release 0.7.15 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point and shows the neighbourhoods where this kind of business gathers. No data file changes. This demo's own tests pass.
+
 Release 0.1.0 is the first Office release, built on CityMETER · Hotel 0.3.6 (montri-th/hotel @177e592): r1 (`5e2d128`,
 cache tag `?v=20261105-r1`) and r2 (`fb2bbe7`, `?v=20261105-r2`, fixes found on the live r1 walk). Results are from
 2026-11-05 (Asia/Bangkok). The commit that adds sections 4 and 5 changes documentation only; the final live attestation
