@@ -9,7 +9,7 @@ everything from the data at run time, so these are fixtures, not constants.
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร
 
-หน้าจอไม่มีคำเตือน (กติกาเจ้าของจาก CityMETER · Hotel 1 พ.ย. 2569: “ไม่มี caveats เลย”) ทุกบรรทัดที่มาท้ายหน้ามีลิงก์ “วิธีนับ” มาที่นี่ ขอบเขตของตัวเลขอยู่ตรงนี้ที่เดียว
+หน้าจอไม่มีคำเตือน (กติกาเจ้าของจาก CityMETER · Hotel 1 พ.ย. 2569: งดข้อความเตือนบนจอ) ทุกบรรทัดที่มาท้ายหน้ามีลิงก์ “วิธีนับ” มาที่นี่ ขอบเขตของตัวเลขอยู่ตรงนี้ที่เดียว
 
 - **แห่ง (สำนักงาน)** = รายการสำนักงานหนึ่งรายการ (Office ID ของชีตวิจัย) อาจเป็นสำนักงานขององค์กร อาคารหรือส่วนสำนักงานให้เช่า หรือศูนย์พื้นที่ทำงานแบบบริการในอาคาร สำนักงานหนึ่งแห่งอาจเป็นแค่บางชั้นของอาคาร และศูนย์พื้นที่ทำงานในอาคารเป็นอีกรายการหนึ่ง จำนวนแห่งจึงไม่ใช่จำนวนอาคารหรือพื้นที่สำนักงาน ชุดข้อมูลเป็น research master ไม่ใช่สำมะโนสำนักงานทั้งประเทศ และไม่มีตัวหารระดับประเทศ เขตที่ “0 ที่พบ” คือไม่พบในชุดข้อมูลนี้
 - **ค่าเช่าที่ประกาศ** = ค่าเช่าเริ่มต้นที่หน้าประกาศสาธารณะแสดง (ส่วนใหญ่เป็นหน้าของนายหน้า) บาทต่อตารางเมตรต่อเดือน พร้อมเดือนที่ประกาศ (พ.ค.–ต.ค. 2569) ราคาที่มีเดือนกำกับเกือบทั้งหมดมาจากเว็บประกาศรายเดียว (officebangkok.com 255 จาก 256 ราคา) ไม่ใช่ค่าเช่าตามสัญญา ค่าเช่าที่ตกลงกันจริง หรือค่าเฉลี่ยของอาคาร ส่วนใหญ่ยังไม่ได้ตรวจว่ารวม VAT และค่าบริการหรือไม่ (ชีตบันทึกฐานของทุกราคา)
@@ -108,7 +108,7 @@ point with the sheet's amendments, a point the source publishes, a map target of
 inside the named OpenStreetMap building, a place the owner or user refers to, an organisation's published map point, a
 point the official page states). None is a survey. 181 rows have no point and are drawn nowhere; they stay in every total.
 
-Release 0.6.12 (owner 2026-12-13 14:10, VERBATIM: “ทำให้ครบ”, of the offices of 20 floors or more whose point stood in no
+Release 0.6.12 (owner 2026-12-13 14:10: complete all remaining office cases, of the offices of 20 floors or more whose point stood in no
 OpenStreetMap building) moved 45 such points into their buildings in the sheet, each with the evidence it was placed on
 in `coordinate_basis` and a dated `review_note`: the OpenStreetMap building's own name or `addr:housename` (26), an
 address number, a named point or an alias inside it (13), a building whose height in CityMETER Building V4 or levels in
@@ -182,8 +182,7 @@ those groups keep their points, with the research findings in review_note (`hand
 
 ## 6b. VAT establishments registered at the building (0.7.1)
 
-Owner 2026-12-13 21:05, VERBATIM: “2. นิติบุคคลที่ผูกกับ อาคารสำนักงานแล้ว ในเวบ demo = office เราแสดงรายชื่อสถานประกอบการใน
-อาคารนั้นๆด้วยได้มั้ย … ถ้าทำได้ ขอให้ทำเลย”.
+Owner 2026-12-13 21:05: if feasible, immediately list linked establishments for each building in the Office demo.
 
 - **What it lists:** for 68 of the 608 offices, the establishments of the Revenue Department's list of VAT registrants
   (data.rd.go.th, file of 13 Nov 2026) whose registered VAT address carries the building's name and house number, or a
@@ -271,7 +270,7 @@ source version), so a sheet change is decided in the code, never guessed.
 
 ## 11. Building logos (release 0.6.0, 2026-11-26)
 
-Owner 2026-11-26 06:14, VERBATIM: “เช็คหน่อยว่า โลโก้ขึ้นหรือยัง ใน web demo ทุกๆ dataset รวม transit ด้วย … แก้จุดที่แก้ง่ายก่อน ติดตรงไหนให้ข้ามก่อน”.
+Owner 2026-11-26 06:14: check logos across all demos including Transit, prioritizing easy fixes and deferring blockers.
 
 - Source: the research team's office web logo library (checked 2026-11-09): 42 targeted offices, 38 collected, 4 not found. Its manifest and files stay outside this repository; `data/office-logos.json` keeps the manifest's SHA-256 (`meta.manifestSha256`), each file's public facts and its public source page — never the sheet's id, row links or evidence notes.
 - Join: a mapping is used when its result is `collected` and its role `venue_specific` (the building's own logo), by its Office ID (`entity_id` = `cols.key`), never by name; its file is found by the manifest's SHA-256. 38 offices of 608 have a logo; the other 570 read by their name.
@@ -293,4 +292,8 @@ node --test tests/office-logos.test.js
 - **The building of a pin.** While nothing is open, a close view colours the building each point stands in, else the nearest one within 25 m. Footprints are OpenStreetMap, or CityMETER Building V4 where the unit rules say so. It does not confirm that the place occupies that building. CityMETER’s buildings are waited for 2.5 seconds at most; until they come, or when the service does not answer, OpenStreetMap’s are drawn in their place.
 - **Where this kind of business gathers.** The market section names the neighbourhoods of this kind, what they stand with and the places that look the same and have none, from `data/market/zones/office.json` of CityMETER · Administrative Area (its DATA_METHOD, section 28). They are drawn from the points of this page and are no administrative area. Standing near is an observation, not a cause.
 - **People round a point.** About how many people live within a distance of a point comes from CityMETER · Resident: the registered people of November 2026, shared over the buildings that should be homes, in squares of about 180 m. It is an estimate, rounded to two figures. It says nothing about who passes by, who buys, or tenants and workers registered elsewhere.
-- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser. Nothing is sent anywhere.
+- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser; which place it is, is never sent.
+
+## Counting the use of the page (release 0.7.16)
+
+When the page is left, one line of numbers goes to citymeter.pages.dev itself: which page, its language, a small or a wide screen, opened from another page of the site, by a link or by itself, first time, again or often, the seconds it was on screen, and how many times something was opened, found by typing, shared, kept, compared or followed (`js/shell/tally.js` holds the whole list). There is no name of a place in it, no words typed, no address, no code for a reader or a device, and no cookie; nothing ties one line to another. The lines are kept for up to three months, and totals after that. A line under the answer says so and turns it off for that browser; a browser that asks not to be tracked is not counted, and neither is a copy of the page on another site.

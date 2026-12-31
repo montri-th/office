@@ -1,5 +1,7 @@
 # CityMETER Office 0.1.0 — verification
 
+**Release 0.7.16 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. No data file changes. This demo's own tests pass.
+
 **Release 0.7.15 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point and shows the neighbourhoods where this kind of business gathers. No data file changes. This demo's own tests pass.
 
 Release 0.1.0 is the first Office release, built on CityMETER · Hotel 0.3.6 (montri-th/hotel @177e592): r1 (`5e2d128`,
@@ -9,9 +11,7 @@ of the published commit belongs in `RELEASE_RECEIPT.json` of the handoff bundle 
 
 ## 0. Owner request
 
-“จากที่เราทำ demo ของ CityMETER: Hotel มาแล้ว ใน https://montri-th.github.io/hotel ขอให้ทำแบบเดียวกันให้กับ CityMETER:
-Office แล้ว publish ที่ https://github.com/montri-th/office โดยใช้ข้อมูลจาก [the office research master] ซึ่งรวบรวมมาจาก
-งานเดิมใน production ที่เป็น CityMETER: Office มาปรับปรุง … update registry sheet” — with the owner's choice of the same day:
+build and publish Office in the Hotel format using the research master updated from production; update the registry sheet — with the owner's choice of the same day:
 read “CityMETER Office — Venue, Company & Building Research Master 2026-10-24” and update the Office row of the CityMETER
 Dataset Registry (`R01_DATASETS`, `research.TH.office`).
 
@@ -99,8 +99,7 @@ are still in place after many runs.
 
 ## 6. Releases 0.5.5 and 0.5.6 (2026-11-21, Asia/Bangkok)
 
-Owner request (2026-11-20 23:27, VERBATIM): “ลุยครับ ถ้าได้ผลดี run ให้จบทั้งหมดไปเลยนะ แล้วปรับ demo office ให้เรียบร้อยด้วย
-https://citymeter.pages.dev/office/?d=office&at=BKK” and “นำผลลัพท์ใหม่ไปปรับทั้ง shopping center และ office demo web”.
+Owner request (2026-11-20 23:27: proceed with the trial; if successful, run it to completion and update the Office demo and apply the new results to both Shopping Center and Office demos.
 
 - Research master: the leasable-area check of 2026-11-20 wrote 76 cells of `28_OFFICE_METRICS`. These are 14 rows of AC:AG
   (leasable area, basis, scope, reference, public source link) plus H and Z of three rows (area status
@@ -149,7 +148,7 @@ https://citymeter.pages.dev/office/?d=office&at=BKK” and “นำผลลั
 
 ## 7. Release 0.6.0 (2026-11-26, Asia/Bangkok)
 
-- Owner 2026-11-26 06:14, VERBATIM: “เช็คหน่อยว่า โลโก้ขึ้นหรือยัง ใน web demo ทุกๆ dataset รวม transit ด้วย … แก้จุดที่แก้ง่ายก่อน ติดตรงไหนให้ข้ามก่อน”; on merging and publishing (answered before the merges at 08:45): “Merge และ publish ทั้งสาม (Recommended)”.
+- Owner 2026-11-26 06:14: check logos across all demos including Transit, prioritizing easy fixes and deferring blockers; on merging and publishing (answered before the merges at 08:45): ให้รวมและเผยแพร่ครบ 3 รายการ.
 - Building logos (`DATA_METHOD.md` §11): 38 of 608 offices, from the research team's office logo library (38 collected of 42 targeted; files found by SHA-256; 21 kept, 17 trimmed or scaled to 384 px WebP); `npm test` 173 / 173. Locally at 1280 px and 393 px, light and dark, Thai and English; with `data/office-logos.json` blocked the page says “โลโก้อาคาร” is missing and draws no empty plate.
 - 0.6.0 production:
   - pull request #22 merged as `0cb883c`; GitHub Pages deployment of `0cb883c` succeeded;
@@ -160,7 +159,7 @@ https://citymeter.pages.dev/office/?d=office&at=BKK” and “นำผลลั
 
 ## 7. Release 0.6.11 (2026-12-13, Asia/Bangkok)
 
-Owner 2026-12-13 10:56, VERBATIM: “…สองข้อด้านบนให้ปรับตามที่พี่แนะนำ” (Empire Tower's point; the other item was the
+Owner 2026-12-13 10:56: apply both recommended changes across the demo family (Empire Tower's point; the other item was the
 family's D35 round, release 0.6.10).
 
 - Research master, 01_OFFICES row OFF-114AC534D416 (sheet row 77): latitude 13.720401, longitude 100.530418,
@@ -189,7 +188,7 @@ family's D35 round, release 0.6.10).
 
 ## 8. Release 0.6.12 (2026-12-13, Asia/Bangkok)
 
-Owner 2026-12-13 14:10, VERBATIM: “ทำให้ครบ” — answering whether the offices of 20 floors or more whose point stood in no
+Owner 2026-12-13 14:10: complete all remaining office cases — answering whether the offices of 20 floors or more whose point stood in no
 OpenStreetMap building should be moved inside their buildings as Empire Tower was (58 at 0.6.11's scan; 59 by the Overpass
 check of the afternoon).
 
@@ -244,7 +243,7 @@ Found while rebuilding CityMETER · Company on 0.6.12's points: Two Pacific Plac
 (13.7407664, 100.5543955) stood in the same building, so Company drew both offices as one place. OpenStreetMap maps One
 Pacific Place separately: way 157851460, named One Pacific Place, No. 140 Sukhumvit Road (the row's own supply note reads
 “140 One Pacific”), 22 levels against 20 floors in the sheet, 48 m from the old point. The fix follows Empire Tower's
-(owner 2026-12-13 10:56, VERBATIM: “…สองข้อด้านบนให้ปรับตามที่พี่แนะนำ”) and the owner's 14:10, VERBATIM: “ทำให้ครบ”.
+(owner 2026-12-13 10:56: apply both recommended changes across the demo family) and the owner's 14:10: complete all remaining office cases.
 
 - Research master, 01_OFFICES, row OFF-79D100DFEBBE: ChatGPT checked the old point and building, wrote latitude
   13.740353, longitude 100.554284, coordinate_basis `representative_point_inside_exact_named_original_OSM_building_polygon`,
@@ -283,8 +282,7 @@ Pacific Place separately: way 157851460, named One Pacific Place, No. 140 Sukhum
 
 ## 10. Release 0.6.14 (2026-12-13, Asia/Bangkok)
 
-A pass over the 14 buildings that §9 listed with two or three office rows, on the owner's 16:57, VERBATIM:
-“ลุยต่อในส่วนที่ทำได้ไปก่อน”. Only one group had evidence enough for the sheet: Sathorn Thani 1 and 2. Both rows linked
+A pass over the 14 buildings that §9 listed with two or three office rows, at the owner's request of 16:57 to go on with what could be done. Only one group had evidence enough for the sheet: Sathorn Thani 1 and 2. Both rows linked
 way 445154875, the outline of No. 90 ถนนสาทรเหนือ (addr:housename อาคารสาธรธานี / Sathorn Thani Building, 20 levels, no
 name tag) that holds both points. Inside it OpenStreetMap maps two building parts with the rows' names: way 157054617
 (อาคารสาธรธานี 1 / Sathorn Thani 1 Building, 20 levels, height 68 m) holds Sathorn Thani 1's point and way 157054616
@@ -327,8 +325,7 @@ m inside its walls, Sathorn Thani 2's 8 m; 44 m is Sathorn Thani 1's distance to
 
 ## 11. Release 0.6.16 (2026-12-13, Asia/Bangkok)
 
-The ten groups §10 left to the research team went to ChatGPT for web research (owner 2026-12-13 17:13, VERBATIM:
-“อย่าลืมแบ่งงานให้ chatgpt ด้วย”; brief “Office r6 research”, no sheet writes): addresses, floors and sources for the 18
+The ten groups §10 left to the research team went to ChatGPT for web research (owner 2026-12-13 17:13: share the work with ChatGPT; brief “Office r6 research”, no sheet writes): addresses, floors and sources for the 18
 rows. ChatGPT reported every row tied to a building by its sources. Claude spot-checked the sources on the web (Cushman
 & Wakefield listings for Tonson Tower, Thaniya Towers A and B, Manoonpol 1 and 2, SV City Tower; CTBUH for SVOA Tower;
 Bangkok Post and the owner's site for Gaysorn Centre) and checked every group against OpenStreetMap (Overpass, 13 Dec,

@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Office — 3D-first, district-first map of office records across Thailand (organisation premises, rental offices and managed workspaces), with the median of listed starting asking rents per area, rail context from the same registry, organisations and a rent comparison set per office",
-  "productVersion": "0.7.15",
+  "productVersion": "0.7.16",
   "updatedOn": "2026-12-31",
   "ldsVersion": "0.9.7",
   "release": "v0.9.7-owner.1",
@@ -18,7 +18,7 @@
   },
   "colors": {
     "applied": "assets/theme.css — foundation pairs, semantic states, map roles, dataState (noData, zero), categorical series 1–10 (landometer-series-10-v8 soft fill + ink), count classes, basemap-only tokens",
-    "analytical": "js/scales.js — count for offices (scaleVersion 4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980) and price for the median dated asking rent (a4fcda655f3e10c43e8deab212d7da20335392a87c823a390ab81a69d38cfccc); exact 41-sample LUTs; identical HEX on both themes; all 41 samples by rank among the measured values (buildRamp; owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”), legend with every sample and value ticks; rent: no_data hatch below 5 rents, out_of_scope bare where no office is recorded",
+    "analytical": "js/scales.js — count for offices (scaleVersion 4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980) and price for the median dated asking rent (a4fcda655f3e10c43e8deab212d7da20335392a87c823a390ab81a69d38cfccc); exact 41-sample LUTs; identical HEX on both themes; all 41 samples by rank among the measured values (buildRamp; owner standing rule always use all 41 LDS colour samples), legend with every sample and value ticks; rent: no_data hatch below 5 rents, out_of_scope bare where no office is recorded",
     "categorical": "js/cues.js — office category id → series (workspace 1 circle, rental 2 square, organization 3 triangle, hybrid 4 diamond, unresolved 9 dash); no star",
     "status": "no status pills: the evidence of each record (confirmed · legacy · review) is a filter and a bar list, said in words",
     "reportedDifference": "LDS analytical scale records list dark noData #3B4849 / zeroOutline #BAC6C0, while machine.tokens.dataState lists dark #404844 / #93A398; the map follows the EVID-05 treatment (dataState), as in Restaurants and Pharmacy, and the difference stays reported to the owner",
@@ -54,7 +54,7 @@
     "readingPanelWidth": "min(max(300px, 28%), 440px)",
     "map": "full remaining viewport below header",
     "chartTray": "collapsible bottom overlay",
-    "mobilePortrait": "full map, five toolbar buttons in one row (วิธีใช้ and Product statement at the top of the sheet); 0.3.5 (owner 2026-11-02 “ในมือถือ เหลือพื้นที่ map น้อยมาก ช่วยปรับปรุงด้วย”): one compact dock at the foot of the map — the Aha finding in two lines with its action, over one legend row (measure switch | level + zero swatch over the 41-sample ramp) — above the attribution while it is open, dropped to the tray once it folds to its (i) button; zoom buttons off on touch phones (pinch; the compass stays); bottom sheet 56% of the screen with a sticky close, opening on the office, building, station or area (the dataset heading and search return with the overview)"
+    "mobilePortrait": "full map, five toolbar buttons in one row (วิธีใช้ and Product statement at the top of the sheet); 0.3.5 (owner 2026-11-02 free up more mobile screen space for the map): one compact dock at the foot of the map — the Aha finding in two lines with its action, over one legend row (measure switch | level + zero swatch over the 41-sample ramp) — above the attribution while it is open, dropped to the tray once it folds to its (i) button; zoom buttons off on touch phones (pinch; the compass stays); bottom sheet 56% of the screen with a sticky close, opening on the office, building, station or area (the dataset heading and search return with the overview)"
   },
   "mapContract": {
     "basemap": "generated at runtime by js/shell/map-style.js on https://tiles.openfreemap.org/planet with --basemap-* tokens",
@@ -68,7 +68,7 @@
     "labels": "from zoom 12.5: ≤ 9 (phone 5) labels in the central ellipse ranked by floors + asking-rent percentiles; text only — category cue, short name (leading “อาคาร” and place words dropped), price pictogram + starting asking rent; measured placement off the chrome and the district chips (js/labels.js)",
     "terrain": "terrain mode at hilly sites (zoom ≥ 12.5, 3D, relief ≥ 30 m in view) and round a building or office being looked at: 3D ground × 1.5 + hillshade in basemap tones; the district fill switches off at 12.5 (hard switch); buildings, the x-ray and the building camera stand on the drawn ground (js/shell/terrain.js, js/shell/camera.js) — carried from Hotel 0.3.0",
     "iconFirstText": "district chips carry the measure pictogram, the status is a pin + number, legend items are a symbol + 1–2 words; sentences live in titles and accessible names (owner 2026-11-01)",
-    "water": "light water --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) with the water-shore line --basemap-shore #B2C7D6 above the district fill; dark keeps surface.blueTint #18333E (0.3.4, owner “ใน light theme ทำให้ทะเล/water body ดูเหมือนน้ำมากกว่านี้ … แต่ยัง clean and quiet”); the coast line, district outlines and legend separate the sea from low li.supply classes, never the water hue alone"
+    "water": "light water --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) with the water-shore line --basemap-shore #B2C7D6 above the district fill; dark keeps surface.blueTint #18333E (0.3.4, owner make light-theme water more recognizable while keeping the map clean and subdued); the coast line, district outlines and legend separate the sea from low li.supply classes, never the water hue alone"
   },
   "outboundActions": "js/ask.js — Google Search answered by Google’s AI Overview, AI Mode one tab away (office: space for rent and rents now, who is in it, getting there · district/station: office buildings, rents, lines · organisation: its offices and portfolio · overview: office market news), Maps and Street View per view, pictograms ai/streetview/maps",
   "copy": "short natural Thai: แห่ง / สำนักงาน / รูปแบบ / ที่มา / ความสูง / ชั้น / ค่าเช่าที่ประกาศ / ค่าเช่ากลาง / ราคา (n) / องค์กร / สถานี / เขต·อำเภอ / ระยะตรง / ราคาที่บันทึก (เดิม); units on every number; one provenance line per panel view; no caveat on screen",
