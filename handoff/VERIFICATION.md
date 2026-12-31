@@ -1,5 +1,7 @@
 # CityMETER Office 0.1.0 — verification
 
+**Release 0.7.18 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. The section of the neighbourhoods says what stands round the places of this kind more than round other businesses of the same district, and what customers told those who asked them. The registered people to December 2030 on a neighbourhood are the middle of the projection, no longer the low end of its range. An open neighbourhood stands clear of the legend, and its card on a phone keeps the count and the buttons. This demo's own tests pass.
+
 **Release 0.7.17 (2026-12-31, cache tag `20261231-r6`):** 23 offices stand in their own building, 11 moved from a neighbour and 12 from no building (`scripts/building-links.json`; each read a second time against the name, levels and grounds of its element in the national OpenStreetMap extract). In `data/offices.json` only the point, the kind of point, the building link and the distances to stations of those 23 rows change; rent, area, floors, names and districts of all 608 are the same (compared field by field with 0.7.16). Every new point lies in the office's own district. The files were made by `scripts/apply-building-links.py` with the rail data of the last full build. This demo's own tests pass.
 
 **Release 0.7.16 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. No data file changes. This demo's own tests pass.
