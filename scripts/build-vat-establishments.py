@@ -1,7 +1,6 @@
 """VAT establishments registered at each office building, from CityMETER Company's building links (Office 0.7.1).
 
-Owner 2026-12-13 21:05, VERBATIM: “2. นิติบุคคลที่ผูกกับ อาคารสำนักงานแล้ว ในเวบ demo = office เราแสดงรายชื่อสถานประกอบการใน
-อาคารนั้นๆด้วยได้มั้ย … ถ้าทำได้ ขอให้ทำเลย”
+Owner 2026-12-13 21:05: if feasible, immediately list linked establishments for each building in the Office demo
 
   python3 -I scripts/build-vat-establishments.py --links <Company master export.xlsx> --links2 <company-r2 companion export.xlsx> \
     --coded <Company coded VAT table of the release> --extra <vat_extra.tsv> --offices data/offices.json --out data/vat-establishments.json

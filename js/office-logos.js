@@ -1,6 +1,5 @@
 /**
- * CityMETER · Office — building logos (0.6.0; owner 2026-11-26 06:14, VERBATIM: “เช็คหน่อยว่า โลโก้ขึ้นหรือยัง ใน
- * web demo ทุกๆ dataset … แก้จุดที่แก้ง่ายก่อน”). data/office-logos.json is written only by
+ * CityMETER · Office — building logos (0.6.0; owner 2026-11-26 06:14: check logo visibility across every dataset demo; tackle the easiest fixes first). data/office-logos.json is written only by
  * scripts/add-office-logos.py from the research team's office logo library: the building's own logo
  * (`venue_specific`), joined by Office ID, every file's bytes checked by SHA-256. A logo sits beside the office's name
  * in its card and in a row; the name stays the identity, so the image is decorative (`alt=""`). The file is

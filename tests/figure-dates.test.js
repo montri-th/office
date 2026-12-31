@@ -9,7 +9,7 @@ import OFFICE_EN from '../js/lang-en.js';
 
 // Published figures (leasable area, occupancy) say the date they refer to and the day the page was checked, worded from
 // a token (scripts/build-data.py#ref_when → js/panel.js#whenText), instead of the sheet's reference text cut at 60
-// characters, which showed “checked 2026-11-2” (owner 2026-11-20: “ปรับ demo office ให้เรียบร้อยด้วย”).
+// characters, which showed “checked 2026-11-2” (owner 2026-11-20: finish updating the Office demo).
 const TOKEN = /^(|d:\d{4}-\d{2}-\d{2}|m:\d{4}-\d{2}|r:\d{4}-\d{2}-\d{2}\/\d{4}-\d{2}-\d{2}|q:\d{4}-[1-4]|fy:\d{4}|p:\d{4}(-\d{2}-\d{2})?)$/;
 const DAY = /^(|\d{4}-\d{2}-\d{2})$/;
 

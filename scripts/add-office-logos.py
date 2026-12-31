@@ -4,7 +4,7 @@
     python3 -I scripts/add-office-logos.py --manifest <manifest.json of the office web logo library>
         --assets <folder of the library's files> --checked-on <YYYY-MM-DD>
 
-Owner 2026-11-26 06:14, VERBATIM: “เช็คหน่อยว่า โลโก้ขึ้นหรือยัง ใน web demo ทุกๆ dataset … แก้จุดที่แก้ง่ายก่อน”.
+Owner 2026-11-26 06:14: check logo visibility across all demos and tackle easy fixes first.
 The manifest and its files stay outside the repository (the library's Drive folder and the research sheet are private);
 only the SHA-256 of the manifest, public facts of each file and its public source page are published. Rules
 (DATA_METHOD.md §logos):

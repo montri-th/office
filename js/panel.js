@@ -6,8 +6,7 @@
  * filter-group · filter-ev · set-metric · back · explore-top · clear-focus · open-charts · open-table · clear-filter ·
  * leave-area.
  *
- * Copy (owner rule carried from CityMETER · Hotel 0.3.1, “เรื่องภาษา ขอที่ กระชับอ่านเข้าใจง่าย ใช้ symbol, logo,
- * icon, charts มาช่วยทำให้ text กระชับ … ไม่มี caveats เลย และเป็นธรรมชาติ”): short Thai in the words of the people
+ * Copy (owner rule carried from CityMETER · Hotel 0.3.1, keep wording clear, natural and concise without caveats; use symbols, logos, icons and charts to shorten text): short Thai in the words of the people
  * choosing office space, buildings and locations; pictograms and small bar charts carry what a sentence used to; no
  * caveat on screen. Exactness comes from the names themselves — “ค่าเช่าที่ประกาศ”, “ราคาที่บันทึก (เดิม)”, a rank
  * “จาก N”, the n of every median, the numerator and denominator of every share (visible, or in the tile's title and
@@ -623,8 +622,7 @@ export function renderOffice(d, ctx = {}) {
 }
 
 /* ---------- VAT establishments registered at the building (0.7.1, CityMETER Company's building links) ----------
- * Owner 2026-12-13 21:05, VERBATIM: “2. นิติบุคคลที่ผูกกับ อาคารสำนักงานแล้ว ในเวบ demo = office เราแสดงรายชื่อสถานประกอบการใน
- * อาคารนั้นๆด้วยได้มั้ย … ถ้าทำได้ ขอให้ทำเลย”. data/vat-establishments.json (scripts/build-vat-establishments.py): per office,
+ * Owner 2026-12-13 21:05: if feasible, immediately list linked establishments for each building in the Office demo. data/vat-establishments.json (scripts/build-vat-establishments.py): per office,
  * the establishments of the Revenue Department's VAT list whose registered address names the building and its number
  * (tabs 37_BUILDING_LINKS and 40_BUILDING_LINKS_R2 of CityMETER Company, joined by the office id). At least these, never
  * every tenant; the names are the registered Thai names (kept Thai on the English page). */

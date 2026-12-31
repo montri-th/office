@@ -46,7 +46,7 @@ test('every panel view ends with one provenance line — dataset · source · da
       assert.ok(/ขอบเขต \S/.test(t), `${name}: boundary`);
       assert.ok(html.includes('<span class="prov-part prov-method"><a href="DATA_METHOD.md"'), `${name}: the method link`);
       assert.equal((html.match(/class="hint panel-foot provenance"/g) || []).length, 1, `${name}: exactly one provenance line`);
-      // Owner rule (Hotel 0.3.1): “ไม่มี caveats เลย” — exactness comes from names, numerators and denominators, and the provenance.
+      // Owner rule (Hotel 0.3.1): omit all on-screen caveats — exactness comes from names, numerators and denominators, and the provenance.
       assert.ok(!/ไม่ใช่|ยังไม่ได้ตรวจ|ยังไม่ยืนยัน|อาจเป็น|ไม่ได้แปลว่า|ค่าประมาณ|นับในยอดรวม|undefined|NaN/.test(t), `${name}: no caveat on screen — ${(t.match(/.{0,40}(ไม่ใช่|ยังไม่ได้ตรวจ|ยังไม่ยืนยัน|อาจเป็น|ไม่ได้แปลว่า|ค่าประมาณ|นับในยอดรวม|undefined|NaN).{0,40}/) || [''])[0]}`);
       assert.ok(!/ตั้งอยู่ใน|ยอดขาย|ส่วนแบ่งตลาด|รายได้|ความหนาแน่น|ค่าเช่าเฉลี่ย|ค่าเช่าจริง/.test(t), `${name}: no located-inside, sales, share, revenue, density or achieved-rent claim`);
     }
