@@ -1,0 +1,30 @@
+{
+ "about": "The building an office stands in, where its point stood in a neighbour or in none. `osm`: the element of OpenStreetMap; `at`: a point well inside it, away from its walls and from the edges of the map's tiles, which the page uses in the place of the office's former point (two offices of one building have a point each); `facts`: at least two kinds of facts that agree on it beside the distance (name = the element or a named point in it carries the building's name; floors = the levels the map states fit the office's floors; site = it stands inside the grounds the map draws under the project's name; pin = the organisation's own map pin stands on it); `metres`: from the former point to its nearest wall; `before`: what the former point stood in. Read at the desk, never a survey.",
+ "readOn": "2026-12-31",
+ "map": "OpenStreetMap, national extract, read 2026-12-29 and 2026-12-31",
+ "links": [
+  {"office": "OFF-1978DBF55070", "facts": ["name", "floors"], "osm": "way/25829318", "at": [100.56242, 13.74015], "metres": 34, "before": "another building"},
+  {"office": "OFF-34BCB33D86A6", "facts": ["name", "floors"], "osm": "way/323032142", "at": [100.58315, 13.73231], "metres": 14, "before": "another building"},
+  {"office": "OFF-38BA0CC33603", "facts": ["name", "floors"], "osm": "way/208693101", "at": [100.58431, 13.72458], "metres": 0, "before": "none"},
+  {"office": "OFF-3A5C691FE9D0", "facts": ["name", "floors"], "osm": "way/32004938", "at": [100.54404, 13.72512], "metres": 0, "before": "none"},
+  {"office": "OFF-47E3214C3BA5", "facts": ["name", "site"], "osm": "way/25745637", "at": [100.53832, 13.74598], "metres": 0, "before": "none"},
+  {"office": "OFF-4BE25B9F4955", "facts": ["name", "floors"], "osm": "way/736755592", "at": [100.52799, 13.73378], "metres": 0, "before": "another building"},
+  {"office": "OFF-6BC5E322BCB0", "facts": ["name", "floors"], "osm": "way/157770905", "at": [100.53169, 13.74674], "metres": 0, "before": "none"},
+  {"office": "OFF-6E050EA2C5CD", "facts": ["name", "floors"], "osm": "way/331966732", "at": [100.56301, 13.74388], "metres": 30, "before": "another building"},
+  {"office": "OFF-6FA6AA24D8DE", "facts": ["name", "floors"], "osm": "way/329745944", "at": [100.5614, 13.74183], "metres": 14, "before": "none"},
+  {"office": "OFF-74898B8F0D0F", "facts": ["name", "floors"], "osm": "way/263337220", "at": [100.54703, 13.78855], "metres": 39, "before": "none"},
+  {"office": "OFF-755001C127FD", "facts": ["name", "site"], "osm": "way/1264152501", "at": [100.54711, 13.72627], "metres": 0, "before": "none"},
+  {"office": "OFF-7971440975D9", "facts": ["name", "site"], "osm": "way/1266545783", "at": [100.53669, 13.7288], "metres": 7, "before": "another building"},
+  {"office": "OFF-89F06E73EC92", "facts": ["name", "floors"], "osm": "way/514376714", "at": [100.56976, 13.73155], "metres": 0, "before": "another building"},
+  {"office": "OFF-AA576E92706E", "facts": ["name", "site"], "osm": "way/1334208650", "at": [100.56906, 13.75772], "metres": 43, "before": "another building"},
+  {"office": "OFF-ABF383D0DE47", "facts": ["name", "site"], "osm": "way/25745637", "at": [100.53851, 13.74603], "metres": 0, "before": "none"},
+  {"office": "OFF-AF2F445B6671", "facts": ["name", "floors", "site"], "osm": "way/443486177", "at": [100.53933, 13.74516], "metres": 0, "before": "none"},
+  {"office": "OFF-B3E0AA0D4DB3", "facts": ["name", "floors"], "osm": "way/356186779", "at": [100.52533, 13.73365], "metres": 172, "before": "another building"},
+  {"office": "OFF-B40E403DCE42", "facts": ["name", "floors"], "osm": "way/1253826108", "at": [100.54801, 13.72448], "metres": 0, "before": "none"},
+  {"office": "OFF-B415E4AEE11B", "facts": ["name", "floors"], "osm": "way/1215337198", "at": [100.52127, 13.72228], "metres": 15, "before": "none"},
+  {"office": "OFF-B4CC6F234FE0", "facts": ["name", "pin"], "osm": "way/319082665", "at": [100.54099, 13.72453], "metres": 49, "before": "another building"},
+  {"office": "OFF-C3E4FDEC8239", "facts": ["name", "floors"], "osm": "way/1370797041", "at": [100.54919, 13.78225], "metres": 0, "before": "none"},
+  {"office": "OFF-CBB194ABB0F5", "facts": ["name", "floors"], "osm": "way/243742458", "at": [100.56841, 13.73013], "metres": 29, "before": "another building"},
+  {"office": "OFF-E448DEA355D8", "facts": ["name", "floors", "site"], "osm": "way/1266545783", "at": [100.53685, 13.72845], "metres": 40, "before": "another building"}
+ ]
+}

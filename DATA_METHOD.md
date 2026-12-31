@@ -103,7 +103,7 @@ in another province than its row's (0 conflicts), and no matched name disagrees 
 
 ## 4. Points
 
-The sheet's selected point, unchanged (427 rows). The basis of each point is kept (`coordRole`: CityMETER production
+The sheet's selected point (427 rows), except for the 23 offices of the last paragraph of this section. The basis of each point is kept (`coordRole`: CityMETER production
 point with the sheet's amendments, a point the source publishes, a map target of a named source, a representative point
 inside the named OpenStreetMap building, a place the owner or user refers to, an organisation's published map point, a
 point the official page states). None is a survey. 181 rows have no point and are drawn nowhere; they stay in every total.
@@ -142,6 +142,15 @@ into the outline of No. 896 Rama 3 named SV City (way 1353203683, the whole comp
 `coordinate_basis` (`…alias_named_levels_match`, `…alias_named_former_name_verified`,
 `…address_number_and_housename_match`), read as “ยืนยันด้วยชื่อ ที่อยู่ หรือจุดชื่อในอาคาร”. The fifteen other rows of
 those groups keep their points, with the research findings in review_note (`handoff/VERIFICATION.md` §11).
+
+Release 0.7.17 (2026-12-31, at the owner's request): the building check of the whole register found 23 offices whose point
+stood in a neighbour (11) or in no building of OpenStreetMap (12) while at least two kinds of facts name another building:
+its name, its levels, the grounds of its project or the organisation's own map pin. Each was read a second time against the
+element's own name, levels and grounds (23 of 23 right). `scripts/building-links.json` holds the building and a point well
+inside it, which takes the place of the sheet's point for these rows; what is measured from a point (the nearest stations)
+follows. Rent, area, floors, names and districts do not change. One office is now farther than 500 m from its station, so
+the first finding reads 135 of 191 and the rents near rail 164 of 246. 219 offices have not been checked yet and keep the
+sheet's point. `scripts/apply-building-links.py` puts the file into `data/` without a full build, which reads it too.
 
 ## 5. Context (straight lines, build time)
 

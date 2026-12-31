@@ -105,6 +105,7 @@ MASS_OF = {
     'building_returned_api_context': 'api', 'footprint_pending_named_host_identity_only': 'pending',
     'source_geometry_conflict_review': 'conflict', 'no_containing_building_returned': 'none',
     'not_queried': 'not_checked', 'not_queried_no_selected_point': 'not_checked', 'unmatched': 'not_checked', '': 'not_checked',
+    'verified_building_link': 'contained',
 }
 FLOOR_STATUS = {  # floor_status / area_status of 28_OFFICE_METRICS → label (a value is published only with one of these)
     'corroborated_published_value': 'ตรงกันมากกว่าหนึ่งแหล่ง',
@@ -195,6 +196,42 @@ def th_norm(s):
     s = unicodedata.normalize('NFC', str(s or '')).replace('​', '').replace('\xa0', ' ').replace('ํา', 'ำ').strip()
     s = re.sub(r'^(?:กิ่งอำเภอ|อำเภอ|เขต|อ\.)\s*', '', s)
     return re.sub(r'\s+', '', s)
+
+
+LINK_BASIS = 'representative_point_inside_named_original_OSM_building_polygon'
+LINK_COORD = next(k for k, (pattern, _) in enumerate(COORD) if re.search(pattern, LINK_BASIS))
+LINK_FACTS = {'name', 'floors', 'site', 'pin'}
+
+
+def read_links(path=None):
+    """scripts/building-links.json as {office id: link}: the offices at least two kinds of facts put in their own building.
+    Their point is taken from there, in the place of the sheet's. A link that is not whole stops the build."""
+    doc = json.load(open(path or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'building-links.json'), encoding='utf-8'))
+    out = {}
+    for x in doc['links']:
+        lon, lat = x['at']
+        if x['office'] in out or len(set(x['facts'])) < 2 or not set(x['facts']) <= LINK_FACTS or not re.fullmatch(r'(way|relation)/\d+', x['osm']) or not (97 <= lon <= 106 and 5 <= lat <= 21):
+            sys.exit(f"building-links.json: {x['office']} stands twice, has fewer than two kinds of facts, or no building")
+        out[x['office']] = {**x, 'readOn': doc['readOn']}
+    return out
+
+
+def link_url(link):
+    return f"https://www.openstreetmap.org/{link['osm']}"
+
+
+def links_meta(links):
+    return {'offices': len(links), 'readOn': max((x['readOn'] for x in links.values()), default=''), 'file': 'scripts/building-links.json',
+            'rule': 'at least two kinds of facts agree on the building beside the distance; its point stands in the place of the sheet’s'}
+
+
+def rail_grids(transit):
+    """The stations of CityMETER · Transit an office is measured to: (operating, under construction)."""
+    out = {'operating': [], 'construction': []}
+    for s in transit['stations']:
+        if isinstance(s.get('lat'), (int, float)) and isinstance(s.get('lng'), (int, float)) and s.get('status') in out:
+            out[s['status']].append({'id': s['id'], 'lat': s['lat'], 'lon': s['lng']})
+    return tuple(Grid(sorted(out[k], key=lambda s: s['id'])) for k in ('operating', 'construction'))
 
 
 def haversine(lat1, lon1, lat2, lon2):
@@ -504,6 +541,7 @@ def main():
                 return k
         return len(COORD) - 1
 
+    building_links = read_links()
     cols = {k: [] for k in ('key', 'name', 'alt', 'group', 'model', 'ev', 'floors', 'fst', 'area', 'ast', 'abasis', 'rmin', 'rmax', 'rurl', 'ron',
                             'rbasis', 'year', 'province', 'district', 'admin', 'lat', 'lon', 'coord', 'src', 'url', 'mass', 'bld',
                             'rail', 'railM', 'rail2', 'rail2M', 'proj')}
@@ -536,6 +574,9 @@ def main():
         if lat is not None and lon is not None and not (5 <= lat <= 21 and 97 <= lon <= 106):
             lat = lon = None
             counts['point.outOfRange'] += 1
+        placed = building_links.get(oid)
+        if placed:
+            lon, lat = placed['at']
         has_point = lat is not None and lon is not None
         # District membership
         admin, dcode = 'none', ''
@@ -616,9 +657,9 @@ def main():
         bjs = (r.get('building_join_status') or '').strip()
         if bjs not in MASS_OF:
             sys.exit(f'01_OFFICES: building_join_status {bjs!r} of {oid} has no code')
-        mass = MASS_OF[bjs]
+        mass = 'contained' if placed else MASS_OF[bjs]
         bm = re.fullmatch(r'osm:(way|relation)/(\d+)', (r.get('building_id') or '').strip())
-        bld = url_i(f'https://www.openstreetmap.org/{bm[1]}/{bm[2]}') if bm and mass == 'contained' else -1
+        bld = url_i(link_url(placed)) if placed else url_i(f'https://www.openstreetmap.org/{bm[1]}/{bm[2]}') if bm and mass == 'contained' else -1
         # Rail context
         rail = rail2 = railm = rail2m = -1
         if has_point:
@@ -657,7 +698,7 @@ def main():
         cols['admin'].append(ADMIN.index(admin))
         cols['lat'].append(round(lat, 6) if has_point else None)
         cols['lon'].append(round(lon, 6) if has_point else None)
-        cols['coord'].append(coord_of((r.get('coordinate_basis') or '').strip()) if has_point else -1)
+        cols['coord'].append(coord_of(LINK_BASIS if placed else (r.get('coordinate_basis') or '').strip()) if has_point else -1)
         cols['src'].append(si)
         cols['url'].append(ui)
         cols['mass'].append(MASS.index(mass))
@@ -737,6 +778,7 @@ def main():
             'legacyPrice': 'legacy_rent_min/max of CityMETER production (THB per m²; period not stated): shown per office only when no monthly figure is selected; never in a measure',
             'floors': 'floors of 28_OFFICE_METRICS — storeys of the building the record sits in, with status (a legacy value keeps its unverified scope)',
         },
+        'buildingLinks': links_meta(building_links),
         'excluded': sorted(excluded.values(), key=lambda x: x['office']),
         'adminMethods': {
             'name': "the row's own district name (เมือง alone = เมือง{province}; Latin names read against the English district names) is a production district of its province",
